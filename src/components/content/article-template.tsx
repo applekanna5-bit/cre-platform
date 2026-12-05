@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import type { ArticleHeading, ArticleMetadata, ContentCatalog } from "@/content/contracts";
 import { isCommunityReview, isEditorialPreview, isPubliclyReadable, resolveRelationships } from "@/content/catalog";
-import { Container, Eyebrow } from "@/components/ui/primitives";
+import { Container } from "@/components/ui/primitives";
 import { RelationshipNavigation, Sources } from "./primitives";
 import { ArticleContext } from "./article-context";
 import { lifecycle } from "@/config/learning";
@@ -32,25 +32,15 @@ export function ArticleTemplate({ article, catalog, headings = [], embeddedCases
         </li>)}
         </ol>
       </nav> : <nav aria-label="Article context" className="mb-6 flex flex-wrap items-center gap-3 text-sm text-muted"><Link href="/" className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">Home</Link><span aria-hidden="true">/</span><span>{domainNames[article.domain]}</span></nav>}
-    <div className={styles.layout}>
-      <ArticleContext headings={outline} />
       <article aria-labelledby="article-title" className={styles.article}>
-        {article.developmentFixture && <p className={styles.fixture}>Development fixture — not publication content</p>}
-        {isEditorialPreview(article, editorialPreview) && <p className={styles.fixture}>Approved — editorial preview</p>}
         <header className={styles.articleHeader}>
-          <Eyebrow>{article.contentType} / {difficultyNames[article.difficulty]}</Eyebrow>
+          {article.developmentFixture && <p className={styles.fixture}>Development fixture — not publication content</p>}
+          {isEditorialPreview(article, editorialPreview) && <p className={styles.fixture}>Approved — editorial preview</p>}
           <h1 id="article-title" tabIndex={-1} className={styles.title}>{article.title}</h1>
           <p className={styles.deck}>{article.description}</p>
-          <p className="mt-5 text-sm">By {article.author.name}{article.reviewer && <span className="text-muted"> · Reviewed by {article.reviewer.name}</span>}</p>
-          <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
-            <div><dt className="inline">Editorial status: </dt><dd className="inline">{article.developmentFixture ? "Draft fixture" : communityReview ? "Community Review" : article.status.replaceAll("-", " ")}</dd></div>
-            <div><dt className="inline">Update sensitivity: </dt><dd className="inline">{article.updateSensitivity}</dd></div>
-            {([["Published", article.publishedDate], ["Updated", article.updatedDate], ["Reviewed", article.lastReviewedDate]] as const).filter(([, date]) => date).map(([label, date]) => <div key={label}><dt className="inline">{label}: </dt><dd className="inline"><time dateTime={date}>{date}</time></dd></div>)}
-          </dl>
-          {stage && <p className="mt-3 text-sm"><span className="text-muted">Loan lifecycle</span> · <Link href={`/loan-lifecycle#${stage.id}`} className="inline-block py-2 text-accent underline underline-offset-4">{stage.title}</Link></p>}
-          {communityReview && <aside aria-label="Community Review Edition" className="mt-4 border-l-2 border-copper pl-4 text-sm text-muted">
-            <p className="font-semibold text-foreground">Community Review Edition</p>
-            <p className="mt-1">Independent practitioner approval is pending. Professional feedback on this draft is welcome.</p>
+          <p className="mt-3 text-sm text-muted">By {article.author.name}{article.reviewer && <span> · Reviewed by {article.reviewer.name}</span>}</p>
+          {communityReview && <aside aria-label="Community Review Edition" className={styles.reviewNotice}>
+            <p><strong className="text-foreground">Community Review Edition</strong><br />Independent practitioner approval is pending.</p>
             <a className="inline-flex min-h-11 items-center text-accent underline underline-offset-4"
               href={`mailto:feedback@thecreledger.com?subject=${encodeURIComponent("Community Review: " + article.title)}`}>
               Email feedback on this guide
@@ -58,15 +48,25 @@ export function ArticleTemplate({ article, catalog, headings = [], embeddedCases
           </aside>}
           {article.status === "needs-review" && <p className="mt-3 text-sm font-semibold text-warning">This article is awaiting a source and content review.</p>}
         </header>
-        <ArticleContext headings={outline} inline />
-        <div className={styles.body}>{children}</div>
-        <Sources sources={article.sources} />
-        <RelationshipNavigation relationships={relationships} />
-        <p className={styles.articleReturn}>
-          {stage && <Link href={`/loan-lifecycle#${stage.id}`}>Browse this lifecycle stage</Link>}
-          <a href="#article-title">Back to article title</a>
-        </p>
+        <ArticleContext headings={outline} />
+        <div className={styles.reading}>
+          <div className={styles.body}>{children}</div>
+          <Sources sources={article.sources} />
+          <RelationshipNavigation relationships={relationships} />
+          <p className={styles.articleReturn}>
+            {stage && <Link href={`/loan-lifecycle#${stage.id}`}>Loan lifecycle · {stage.title}</Link>}
+            <a href="#article-title">Back to article title</a>
+          </p>
+          <details className={styles.editorialDetails}>
+            <summary>Editorial details</summary>
+            <dl className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
+              <div><dt className="inline">Reading level: </dt><dd className="inline">{article.contentType} / {difficultyNames[article.difficulty]}</dd></div>
+              <div><dt className="inline">Editorial status: </dt><dd className="inline">{article.developmentFixture ? "Draft fixture" : communityReview ? "Community Review" : article.status.replaceAll("-", " ")}</dd></div>
+              <div><dt className="inline">Update sensitivity: </dt><dd className="inline">{article.updateSensitivity}</dd></div>
+              {([["Published", article.publishedDate], ["Updated", article.updatedDate], ["Reviewed", article.lastReviewedDate]] as const).filter(([, date]) => date).map(([label, date]) => <div key={label}><dt className="inline">{label}: </dt><dd className="inline"><time dateTime={date}>{date}</time></dd></div>)}
+            </dl>
+          </details>
+        </div>
       </article>
-    </div>
   </Container>;
 }
