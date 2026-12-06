@@ -15,7 +15,7 @@ vi.mock("@/components/design-preview/living-ledger/assets/living-ledger-multifam
 describe("Phase 2 public research discovery", () => {
   it("links every public article from the library and specializations, excluding nonpublic articles", () => {
     const articles = readableArticles(catalog);
-    expect(articles).toHaveLength(18);
+    expect(articles).toHaveLength(24);
     for (const Page of [LibraryPage, SpecializationsPage]) {
       const html = renderToStaticMarkup(createElement(Page));
       for (const article of articles) expect(html).toContain(`href="${article.href}"`);

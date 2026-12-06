@@ -18,9 +18,9 @@ const doc = (id: string, fields: Partial<SearchDocument> = {}): SearchDocument =
 const ids = (query: unknown) => searchDocuments(index, query).map(item => item.id);
 
 describe("publication-only search projection", () => {
-  it("contains exactly the eighteen readable articles even in fixture compilation mode", async () => {
+  it("contains exactly the twenty-four readable articles even in fixture compilation mode", async () => {
     expect(index.map(item => item.id)).toEqual(readableArticles(catalog).map(item => item.id));
-    expect(index).toHaveLength(18);
+    expect(index).toHaveLength(24);
     const generated = await readFile("src/content/.generated/search.ts", "utf8");
     expect(generated).not.toMatch(/fixture-noi-bridge|sourceIds|sourceClasses|"reviewer"|"loaders"|"sources"|caseId|tableId/);
     for (const privateArticle of catalog.articles.filter(item => !readableArticles(catalog).some(publicItem => publicItem.id === item.id))) {

@@ -22,6 +22,12 @@ export const productionArticlePaths = [
   "/content/underwriting/cre-loan-sizing-across-constraints",
   "/content/financing/cre-credit-review-and-approval-process",
   "/content/financing/borrower-sponsor-and-guarantor-analysis",
+  "/content/property-types/conventional-multifamily",
+  "/content/property-types/manufactured-housing-communities",
+  "/content/property-types/affordable-housing",
+  "/content/property-types/student-and-senior-housing-underwriting",
+  "/content/property-types/retail-office-and-industrial-lease-analysis",
+  "/content/property-types/hotel-operating-income-and-financing",
 ]).sort();
 export const sha256 = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
 export interface ReleaseManifest {

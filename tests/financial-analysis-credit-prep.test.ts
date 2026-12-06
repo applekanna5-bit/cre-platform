@@ -8,7 +8,8 @@ import { discoverContent } from "@/content/discovery";
 import { parseArticleMetadata, parseSources } from "@/content/validation";
 import { publicArticles, readableArticles } from "@/content/publication";
 import { productionArticlePaths } from "../scripts/release-start.mts";
-import manifest from "../docs/editorial-ux/financial-analysis-credit-manifest.json";
+import groupTwo from "../docs/editorial-ux/financial-analysis-credit-manifest.json";
+import groupThree from "../docs/editorial-ux/property-types-manifest.json";
 
 const editorial = "docs/editorial-ux";
 const draftFolders = [
@@ -18,8 +19,8 @@ const draftFolders = [
 const mode = { fixturesEnabled: false, editorialPreviewEnabled: false };
 const json = async (path: string): Promise<unknown> => JSON.parse(await readFile(path, "utf8"));
 
-describe("financial analysis and credit release preparation", () => {
-  it("preserves all five reviewed bodies and keeps the other 18 drafts out of public delivery", async () => {
+describe("Group 2 and Group 3 Community Review boundaries", () => {
+  it("preserves the reviewed bodies and keeps the other twelve drafts out of public delivery", async () => {
     const [base, draftsByFolder, recordsByPacket] = await Promise.all([
       discoverContent("content"),
       Promise.all(draftFolders.map(async folder => {
@@ -40,24 +41,26 @@ describe("financial analysis and credit release preparation", () => {
     for (const source of recordsByPacket.flat()) {
       if (!sources.has(source.id)) sources.set(source.id, source);
     }
-    const selected = new Map(manifest.articles.map(entry => [entry.id, entry]));
+    const manifests = [groupTwo, groupThree];
+    const entries = manifests.flatMap(group => group.articles.map(entry => ({ ...entry, specialization: group.specialization })));
+    const selected = new Map(entries.map(entry => [entry.id, entry]));
     const protectedDrafts = drafts.filter(doc => !selected.has(doc.input.id));
     const inputs = [...base.documents.map(doc => doc.metadata), ...protectedDrafts.map(doc => doc.input)];
     const catalog = buildCatalog(inputs, [...sources.values()], base.catalog.knowledge, base.catalog.cases);
     const baseline = projectDeliveryCatalog(base.catalog, mode);
     expect(publicArticles(baseline)).toHaveLength(8);
-    expect(readableArticles(baseline).filter(article => article.communityReview)).toHaveLength(10);
+    expect(readableArticles(baseline).filter(article => article.communityReview)).toHaveLength(16);
     expect(baseline.articles.map(articleRoute).sort()).toEqual(productionArticlePaths);
     expect(drafts).toHaveLength(23);
-    expect(protectedDrafts).toHaveLength(18);
+    expect(protectedDrafts).toHaveLength(12);
     expect(drafts.every(({ input }) => input.status === "draft")).toBe(true);
     expect(projectDeliveryCatalog(catalog, mode)).toEqual(baseline);
-    expect(manifest.status).toBe("pending-independent-approval");
-    expect(manifest.articles).toHaveLength(5);
-    expect(recommendedReading(manifest.articles.map(entry => entry.id)).map(article => article.href))
-      .toEqual(manifest.articles.map(entry => entry.canonical));
+    expect(manifests.every(group => group.status === "pending-independent-approval")).toBe(true);
+    expect(manifests.map(group => group.articles.length)).toEqual([5, 6]);
+    expect(recommendedReading(entries.map(entry => entry.id)).map(article => article.href))
+      .toEqual(entries.map(entry => entry.canonical));
 
-    for (const entry of manifest.articles) {
+    for (const entry of entries) {
       const draft = drafts.find(({ input }) => input.id === entry.id)!;
       const article = catalog.articles.find(item => item.id === entry.id)!;
       const path = join(editorial, entry.draft);
@@ -69,7 +72,7 @@ describe("financial analysis and credit release preparation", () => {
       expect(lifecycle.filter(stage => stage.articles.some(id => id === entry.id)).map(stage => stage.id))
         .toEqual([entry.lifecycle]);
       expect(specializations.filter(topic => topic.articles.some(id => id === entry.id)).map(topic => topic.id))
-        .toEqual([manifest.specialization]);
+        .toEqual([entry.specialization]);
 
       const body = (await readFile(path + ".mdx", "utf8")).replaceAll("\r\n", "\n");
       expect((await readFile(entry.canonical.slice(1) + ".mdx", "utf8")).replaceAll("\r\n", "\n")).toBe(body);
@@ -77,8 +80,11 @@ describe("financial analysis and credit release preparation", () => {
         .toEqual(new Set(draft.input.sourceIds));
       expect(article.sources.map(source => source.id)).toEqual(draft.input.sourceIds);
       for (const id of entry.deferArticleLinks) expect(article.relationships.map(link => link.target.id)).not.toContain(id);
+      if ("addArticleLinks" in entry && Array.isArray(entry.addArticleLinks)) {
+        expect(article.relationships.map(link => link.target.id)).toEqual(expect.arrayContaining(entry.addArticleLinks));
+      }
       expect(resolveRelationships(article, baseline).every(link => link.href)).toBe(true);
     }
-    for (const id of manifest.addSourceIds) expect(base.catalog.sources.find(source => source.id === id)).toBeDefined();
+    for (const id of manifests.flatMap(group => group.addSourceIds)) expect(base.catalog.sources.find(source => source.id === id)).toBeDefined();
   });
 });

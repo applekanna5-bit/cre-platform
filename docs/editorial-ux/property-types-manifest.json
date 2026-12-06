@@ -1,0 +1,93 @@
+{
+  "group": "Property Types",
+  "status": "pending-independent-approval",
+  "specialization": "property-types",
+  "articles": [
+    {
+      "id": "WP04B-01",
+      "draft": "wp04b/property-types/conventional-multifamily",
+      "canonical": "/content/property-types/conventional-multifamily",
+      "lifecycle": "fundamentals",
+      "deferArticleLinks": [],
+      "addArticleLinks": [
+        "platform-expenses",
+        "platform-reserves"
+      ]
+    },
+    {
+      "id": "WP04B-02",
+      "draft": "wp04b/property-types/manufactured-housing-communities",
+      "canonical": "/content/property-types/manufactured-housing-communities",
+      "lifecycle": "fundamentals",
+      "deferArticleLinks": [],
+      "addArticleLinks": [
+        "platform-reserves"
+      ]
+    },
+    {
+      "id": "WP04B-03",
+      "draft": "wp04b/property-types/affordable-housing",
+      "canonical": "/content/property-types/affordable-housing",
+      "lifecycle": "fundamentals",
+      "deferArticleLinks": [],
+      "addArticleLinks": []
+    },
+    {
+      "id": "platform-student-senior",
+      "draft": "platform/property-types/student-and-senior-housing-underwriting",
+      "canonical": "/content/property-types/student-and-senior-housing-underwriting",
+      "lifecycle": "fundamentals",
+      "deferArticleLinks": [
+        "platform-lenders"
+      ],
+      "addArticleLinks": [
+        "CRE-006",
+        "CRE-025"
+      ]
+    },
+    {
+      "id": "platform-commercial-leases",
+      "draft": "platform/property-types/retail-office-and-industrial-lease-analysis",
+      "canonical": "/content/property-types/retail-office-and-industrial-lease-analysis",
+      "lifecycle": "fundamentals",
+      "deferArticleLinks": [
+        "WP04C-03"
+      ],
+      "addArticleLinks": [
+        "platform-reserves",
+        "CRE-018"
+      ]
+    },
+    {
+      "id": "platform-hospitality",
+      "draft": "platform/property-types/hotel-operating-income-and-financing",
+      "canonical": "/content/property-types/hotel-operating-income-and-financing",
+      "lifecycle": "fundamentals",
+      "deferArticleLinks": [
+        "platform-transition-loans"
+      ],
+      "addArticleLinks": [
+        "CRE-006",
+        "CRE-025"
+      ]
+    }
+  ],
+  "addSourceIds": [
+    "wp04b-fannie-dus",
+    "wp04b-freddie-optigo",
+    "wp04b-freddie-mhc",
+    "wp04b-epa-water",
+    "wp04b-epa-wastewater",
+    "wp04b-cfpb-home-title",
+    "wp04b-fannie-mhc",
+    "wp04b-section-42",
+    "wp04b-lihtc-monitoring",
+    "wp04b-hud-pbv",
+    "wp04b-freddie-affordable",
+    "wp04b-fannie-affordable",
+    "wp04b-hud-fha",
+    "platform-fannie-student",
+    "platform-fannie-senior",
+    "platform-hotel-metrics"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "platform-student-senior",
+  "title": "Underwriting Student and Senior Housing",
+  "slug": "student-and-senior-housing-underwriting",
+  "description": "Compare academic leasing and service-intensive operations with conventional multifamily.",
+  "domain": "property-types",
+  "contentType": "guide",
+  "difficulty": "intermediate",
+  "status": "community-review",
+  "author": {
+    "name": "The CRE Ledger Editorial Team"
+  },
+  "propertyTypes": [
+    "student-housing",
+    "senior-housing"
+  ],
+  "loanProducts": [],
+  "topics": [
+    "student-housing",
+    "senior-housing",
+    "operating-models"
+  ],
+  "relatedGlossaryTerms": [],
+  "relatedCalculators": [],
+  "relatedContent": [],
+  "sourceIds": [
+    "occ-cre-lending-2022",
+    "platform-fannie-student",
+    "platform-fannie-senior"
+  ],
+  "updateSensitivity": "U2",
+  "sourceClasses": [
+    "B"
+  ],
+  "relationships": [
+    {
+      "purpose": "prerequisite",
+      "target": {
+        "kind": "article",
+        "id": "WP04B-01"
+      }
+    },
+    {
+      "purpose": "prerequisite",
+      "target": {
+        "kind": "article",
+        "id": "CRE-007"
+      }
+    },
+    {
+      "purpose": "prerequisite",
+      "target": {
+        "kind": "article",
+        "id": "CRE-006"
+      }
+    },
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "CRE-025"
+      }
+    }
+  ],
+  "developmentFixture": false
+}

@@ -1,7 +1,7 @@
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { articleRoute, buildCatalog, isRenderable, resolveRelationships } from "@/content/catalog";
+import { articleRoute, isCommunityReview, resolveRelationships } from "@/content/catalog";
 import { compileArticle } from "@/content/compile";
 import { projectDeliveryCatalog } from "@/content/delivery";
 import { discoverContent } from "@/content/discovery";
@@ -31,18 +31,16 @@ describe("WP04B property types drafts", () => {
       expect(metadata.publishedDate).toBeUndefined();
       return { metadata, body: await readFile(join(folder, slug + ".mdx"), "utf8") };
     }));
-    const catalog = buildCatalog(
-      [...base.documents.map(item => item.metadata), ...drafts.map(item => item.metadata)],
-      [...base.catalog.sources, ...sources], base.catalog.knowledge, base.catalog.cases,
-    );
+    const { catalog } = base;
+    for (const source of sources) expect(catalog.sources.find(item => item.id === source.id)).toEqual(source);
     const mode = { fixturesEnabled: false, editorialPreviewEnabled: false };
     const publicCatalog = projectDeliveryCatalog(base.catalog, mode);
     const publicPaths = publicCatalog.articles.map(articleRoute);
-    expect(publicPaths).toHaveLength(18);
+    expect(publicPaths).toHaveLength(24);
 
     for (const { metadata, body } of drafts) {
       const article = catalog.articles.find(item => item.id === metadata.id)!;
-      expect(isRenderable(article, true, true)).toBe(false);
+      expect(isCommunityReview(article)).toBe(true);
       expect((await compileArticle(body, article, catalog)).headings.length).toBeGreaterThanOrEqual(4);
       const cited = [...body.matchAll(/<SourceNote sourceId="([^"]+)"/g)].map(match => match[1]);
       expect(new Set(cited)).toEqual(new Set(metadata.sourceIds));

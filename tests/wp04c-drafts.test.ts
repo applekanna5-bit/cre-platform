@@ -52,11 +52,12 @@ describe("WP04C lifecycle drafts", () => {
       else sources.set(source.id, source);
     }
     const pending = drafts.filter(({ metadata }) => !base.catalog.articles.some(article => article.id === metadata.id));
+    const unpublishedPrior = prior.filter(({ metadata }) => !base.catalog.articles.some(article => article.id === metadata.id));
     const catalog = buildCatalog(
-      [...base.documents, ...prior, ...pending].map(({ metadata }) => metadata),
+      [...base.documents, ...unpublishedPrior, ...pending].map(({ metadata }) => metadata),
       [...sources.values()], base.catalog.knowledge, base.catalog.cases,
     );
-    for (const { metadata } of [...prior, ...pending]) {
+    for (const { metadata } of [...unpublishedPrior, ...pending]) {
       expect(metadata.status).toBe("draft");
       const article = catalog.articles.find(item => item.id === metadata.id)!;
       expect(isRenderable(article, true, true)).toBe(false);
@@ -77,7 +78,7 @@ describe("WP04C lifecycle drafts", () => {
     }
     const mode = { fixturesEnabled: false, editorialPreviewEnabled: false };
     const publicCatalog = projectDeliveryCatalog(base.catalog, mode);
-    expect(publicCatalog.articles).toHaveLength(18);
+    expect(publicCatalog.articles).toHaveLength(24);
     expect(projectDeliveryCatalog(catalog, mode)).toEqual(publicCatalog);
   });
 
