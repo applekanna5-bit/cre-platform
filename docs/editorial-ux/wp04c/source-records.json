@@ -65,7 +65,7 @@
     "reviewedDate": "2026-11-24",
     "updateSensitivity": "U3",
     "synthetic": false,
-    "notes": "Applies to surveys contracted for on or after March 11, 2026. Identifies the 2026 ALTA standard and Table A encroachment-table change."
+    "notes": "The official update summary was rechecked during editorial closure. March 11, 2026 is the survey contract trigger. The standards took effect February 23, 2026. Item 20 concerns encroachments. Read §305, including its separate decision-not-to-obtain-a-survey provisions, for transaction applicability."
   },
   {
     "id": "wp04c-fannie-delivery",
@@ -133,5 +133,18 @@
     "updateSensitivity": "U2",
     "synthetic": false,
     "notes": "Articles II and III illustrate conveyance, mortgage files and servicing roles for this transaction. Effective date cross-checked against the issuer's EDGAR report at accession 0001539497-24-002400."
+  },
+  {
+    "id": "interagency-appraisal-evaluation-2010",
+    "title": "Interagency Appraisal and Evaluation Guidelines, 75 FR 77450",
+    "publisher": "Federal banking agencies, via Office of the Comptroller of the Currency",
+    "url": "https://www.occ.gov/news-issuances/federal-register/2010/75fr77450.pdf",
+    "type": "regulatory",
+    "authority": "authoritative",
+    "publicationDate": "2010-12-10",
+    "accessedDate": "2026-11-24",
+    "reviewedDate": "2026-11-24",
+    "updateSensitivity": "U3",
+    "notes": "Sections on engagement, independence and reviewing appraisals obtained by another financial services institution support the distinction between a compliant engagement and later reliance or delivery of a copy. Confirm the applicable institution and transaction rules."
   }
 ]

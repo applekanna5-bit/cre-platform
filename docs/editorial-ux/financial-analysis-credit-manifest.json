@@ -1,0 +1,54 @@
+{
+  "group": "Financial Analysis, Underwriting and Credit",
+  "status": "pending-independent-approval",
+  "specialization": "underwriting",
+  "articles": [
+    {
+      "id": "platform-expenses",
+      "draft": "platform/underwriting/cre-operating-expense-analysis",
+      "canonical": "/content/underwriting/cre-operating-expense-analysis",
+      "lifecycle": "financial-analysis",
+      "deferArticleLinks": []
+    },
+    {
+      "id": "platform-reserves",
+      "draft": "platform/underwriting/cre-capital-expenditures-and-reserves",
+      "canonical": "/content/underwriting/cre-capital-expenditures-and-reserves",
+      "lifecycle": "financial-analysis",
+      "deferArticleLinks": [
+        "platform-servicing-operations"
+      ]
+    },
+    {
+      "id": "platform-sizing",
+      "draft": "platform/underwriting/cre-loan-sizing-across-constraints",
+      "canonical": "/content/underwriting/cre-loan-sizing-across-constraints",
+      "lifecycle": "loan-sizing",
+      "deferArticleLinks": []
+    },
+    {
+      "id": "WP04C-01",
+      "draft": "wp04c/financing/cre-credit-review-and-approval-process",
+      "canonical": "/content/financing/cre-credit-review-and-approval-process",
+      "lifecycle": "credit-review",
+      "deferArticleLinks": [
+        "WP04C-03",
+        "WP04C-04"
+      ]
+    },
+    {
+      "id": "WP04C-02",
+      "draft": "wp04c/financing/borrower-sponsor-and-guarantor-analysis",
+      "canonical": "/content/financing/borrower-sponsor-and-guarantor-analysis",
+      "lifecycle": "credit-review",
+      "deferArticleLinks": [
+        "WP04C-04"
+      ]
+    }
+  ],
+  "addSourceIds": [
+    "wp04c-fannie-authority",
+    "wp04c-fannie-forms",
+    "wp04c-bbcms-psa"
+  ]
+}

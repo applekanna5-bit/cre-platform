@@ -1,0 +1,76 @@
+{
+  "id": "platform-agency-acquisition",
+  "title": "Fannie Mae vs. Freddie Mac — Conventional Multifamily Acquisition Underwriting",
+  "slug": "fannie-mae-vs-freddie-mac-conventional-multifamily-acquisition-underwriting",
+  "description": "Compare income, reserves, sizing payments and binding constraints for one fictional stabilized acquisition.",
+  "domain": "agency",
+  "contentType": "guide",
+  "difficulty": "advanced",
+  "status": "draft",
+  "author": {
+    "name": "The CRE Ledger Editorial Team"
+  },
+  "propertyTypes": [
+    "multifamily"
+  ],
+  "loanProducts": [
+    "conventional-multifamily"
+  ],
+  "topics": [
+    "agency-underwriting",
+    "loan-sizing",
+    "replacement-reserves"
+  ],
+  "relatedGlossaryTerms": [],
+  "relatedCalculators": [],
+  "relatedContent": [],
+  "sourceIds": [
+    "agency-fannie-fixed-overview",
+    "agency-freddie-conventional-17",
+    "agency-freddie-fixed-2026",
+    "agency-fannie-income-2026",
+    "agency-freddie-package-55"
+  ],
+  "updateSensitivity": "U3",
+  "sourceClasses": [
+    "B"
+  ],
+  "relationships": [
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "WP04B-01"
+      }
+    },
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "platform-lenders"
+      }
+    },
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "platform-sizing"
+      }
+    },
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "CRE-025"
+      }
+    },
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "WP04C-01"
+      }
+    }
+  ],
+  "developmentFixture": false
+}

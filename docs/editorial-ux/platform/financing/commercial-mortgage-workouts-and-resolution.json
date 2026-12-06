@@ -1,0 +1,63 @@
+{
+  "id": "platform-workouts",
+  "title": "Commercial Mortgage Workouts and Resolution",
+  "slug": "commercial-mortgage-workouts-and-resolution",
+  "description": "Assess a looming shortfall, identify decision authority and compare recovery alternatives.",
+  "domain": "financing",
+  "contentType": "guide",
+  "difficulty": "intermediate",
+  "status": "draft",
+  "author": {
+    "name": "The CRE Ledger Editorial Team"
+  },
+  "propertyTypes": [],
+  "loanProducts": [],
+  "topics": [
+    "workouts",
+    "special-servicing",
+    "loan-resolution"
+  ],
+  "relatedGlossaryTerms": [],
+  "relatedCalculators": [],
+  "relatedContent": [],
+  "sourceIds": [
+    "wp04c-bbcms-psa",
+    "interagency-cre-workouts-2023",
+    "platform-bbcms-prospectus"
+  ],
+  "updateSensitivity": "U2",
+  "sourceClasses": [
+    "B"
+  ],
+  "relationships": [
+    {
+      "purpose": "prerequisite",
+      "target": {
+        "kind": "article",
+        "id": "WP04C-01"
+      }
+    },
+    {
+      "purpose": "prerequisite",
+      "target": {
+        "kind": "article",
+        "id": "CRE-025"
+      }
+    },
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "platform-servicing-roles"
+      }
+    },
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "platform-servicing-operations"
+      }
+    }
+  ],
+  "developmentFixture": false
+}

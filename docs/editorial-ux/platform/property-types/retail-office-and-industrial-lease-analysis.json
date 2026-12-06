@@ -1,0 +1,65 @@
+{
+  "id": "platform-commercial-leases",
+  "title": "Retail, Office and Industrial Lease Analysis",
+  "slug": "retail-office-and-industrial-lease-analysis",
+  "description": "Compare recovery, rollover and releasing risks across commercial leased properties.",
+  "domain": "property-types",
+  "contentType": "guide",
+  "difficulty": "intermediate",
+  "status": "draft",
+  "author": {
+    "name": "The CRE Ledger Editorial Team"
+  },
+  "propertyTypes": [
+    "retail",
+    "office",
+    "industrial"
+  ],
+  "loanProducts": [],
+  "topics": [
+    "lease-analysis",
+    "tenant-rollover",
+    "expense-recovery"
+  ],
+  "relatedGlossaryTerms": [],
+  "relatedCalculators": [],
+  "relatedContent": [],
+  "sourceIds": [
+    "occ-cre-lending-2022"
+  ],
+  "updateSensitivity": "U2",
+  "sourceClasses": [
+    "B"
+  ],
+  "relationships": [
+    {
+      "purpose": "prerequisite",
+      "target": {
+        "kind": "article",
+        "id": "CRE-007"
+      }
+    },
+    {
+      "purpose": "prerequisite",
+      "target": {
+        "kind": "article",
+        "id": "CRE-008"
+      }
+    },
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "platform-expenses"
+      }
+    },
+    {
+      "purpose": "prerequisite",
+      "target": {
+        "kind": "article",
+        "id": "WP04C-03"
+      }
+    }
+  ],
+  "developmentFixture": false
+}

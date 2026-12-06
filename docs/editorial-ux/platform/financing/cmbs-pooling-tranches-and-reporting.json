@@ -1,0 +1,55 @@
+{
+  "id": "platform-cmbs",
+  "title": "CMBS Pooling, Tranches, Ratings and Reporting",
+  "slug": "cmbs-pooling-tranches-and-reporting",
+  "description": "Read pool and certificate records and trace principal and loss allocation in a fictional waterfall.",
+  "domain": "financing",
+  "contentType": "guide",
+  "difficulty": "intermediate",
+  "status": "draft",
+  "author": {
+    "name": "The CRE Ledger Editorial Team"
+  },
+  "propertyTypes": [],
+  "loanProducts": [],
+  "topics": [
+    "cmbs",
+    "tranches",
+    "investor-reporting"
+  ],
+  "relatedGlossaryTerms": [],
+  "relatedCalculators": [],
+  "relatedContent": [],
+  "sourceIds": [
+    "platform-bbcms-prospectus",
+    "wp04c-bbcms-psa"
+  ],
+  "updateSensitivity": "U2",
+  "sourceClasses": [
+    "B"
+  ],
+  "relationships": [
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "platform-loan-sales"
+      }
+    },
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "platform-servicing-roles"
+      }
+    },
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "platform-workouts"
+      }
+    }
+  ],
+  "developmentFixture": false
+}
