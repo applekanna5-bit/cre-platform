@@ -59,6 +59,13 @@
                                              "kind":  "article",
                                              "id":  "WP04A-03"
                                          }
+                          },
+                          {
+                              "purpose":  "deep-dive",
+                              "target":  {
+                                             "kind":  "article",
+                                             "id":  "WP04A-04"
+                                         }
                           }
                       ],
     "developmentFixture":  false

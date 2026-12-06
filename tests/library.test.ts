@@ -34,4 +34,16 @@ describe("Phase 2 public research discovery", () => {
     expect(html).toContain("Awaiting review");
     expect(html).toContain('dateTime="');
   });
+
+  it("separates review editions from published reading", () => {
+    const html = renderToStaticMarkup(createElement(LibraryPage));
+    const [published, review] = html.split(/<section\b[^>]*aria-labelledby="community-review"/);
+    expect(published).toContain("Published research and guides");
+    expect(review).toContain("Independent practitioner approval is pending.");
+    for (const article of readableArticles(catalog)) {
+      const link = `href="${article.href}"`;
+      expect(article.communityReview ? review : published).toContain(link);
+      expect(article.communityReview ? published : review).not.toContain(link);
+    }
+  });
 });

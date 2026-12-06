@@ -66,11 +66,16 @@ export function SourceNote({ source, children }: { source: ContentSource; childr
   if (children === undefined || children === null) return citation;
   return <div className="my-4 text-sm text-muted">{children}{citation}</div>;
 }
+export function SourceMarker({ source, number }: { source: ContentSource; number: number }) {
+  return <a className="whitespace-nowrap text-xs font-semibold text-accent underline underline-offset-2"
+    href={`#source-${source.id}`} aria-label={`Source ${number}: ${source.title}`}>[{number}]</a>;
+}
+
 export function Sources({ sources }: { sources: readonly ContentSource[] }) {
   if (!sources.length) return null;
   return <section aria-labelledby="article-sources" className="mt-12 border-t border-border-strong pt-6">
     <h2 id="article-sources" tabIndex={-1} className="font-editorial text-2xl">Sources and provenance</h2>
-    <ol className="mt-5 grid gap-5">{sources.map(source => <li key={source.id} id={`source-${source.id}`} tabIndex={-1} className="border-b border-border pb-5 text-sm">
+    <ol className="mt-5 grid gap-5">{sources.map(source => <li key={source.id} id={`source-${source.id}`} tabIndex={-1} className="scroll-mt-8 border-b border-border pb-5 text-sm">
       <p className="font-semibold">{source.title}</p>
       <p className="mt-1 text-muted">{source.publisher} · {source.type.replaceAll("-", " ")} · {source.authority}</p>
       {source.synthetic && <p className="mt-2 font-semibold text-copper-text">Synthetic development source — no external authority</p>}

@@ -39,6 +39,7 @@ function nonempty(value: unknown): value is string { return typeof value === "st
 const componentProps: Record<string, readonly string[]> = {
   Formula: ["formula", "variables", "interpretation"],
   Calculation: ["inputs", "formula", "result", "interpretation"],
+  SourceMarker: ["sourceId"],
   PractitionerNote: [], ConventionNote: [], Warning: [],
   InstitutionalExample: ["sourceId"], SourceNote: ["sourceId"],
   CaseStudy: ["caseId"], FinancialTable: ["tableId"],
@@ -80,7 +81,7 @@ export async function compileArticle(body: string, article: ArticleMetadata, cat
             if (!Array.isArray(entries) || !entries.length || entries.some(entry => !entry || typeof entry !== "object" || fields.some(key => !nonempty(entry[key])) || Object.keys(entry).some(key => !fields.includes(key)))) throw new Error(`${name}: invalid variable/input definitions`);
             if (name === "Calculation" && (!nonempty(props.result) || !nonempty(props.interpretation))) throw new Error("Calculation: result and interpretation are required");
           }
-          if (["InstitutionalExample", "SourceNote"].includes(name) && !article.sources.some(source => source.id === props.sourceId)) throw new Error(`${name}: unknown or undeclared source ${props.sourceId}`);
+          if (["InstitutionalExample", "SourceMarker", "SourceNote"].includes(name) && !article.sources.some(source => source.id === props.sourceId)) throw new Error(`${name}: unknown or undeclared source ${props.sourceId}`);
           if (name === "CaseStudy") {
             if (depth < 2) throw new Error("CaseStudy must follow a level-two body heading");
             const record = catalog.cases.find(item => item.id === props.caseId);
@@ -113,7 +114,7 @@ export async function compileArticle(body: string, article: ArticleMetadata, cat
         if (["definition", "image", "html", "code"].includes(node.type)) return "";
         if (node.type === "text" || node.type === "inlineCode") return String(node.value ?? "");
         if (node.name) {
-          if (["SourceNote", "CaseStudy", "FinancialTable"].includes(node.name)) return "";
+          if (["SourceMarker", "SourceNote", "CaseStudy", "FinancialTable"].includes(node.name)) return "";
           if (["Formula", "Calculation"].includes(node.name)) {
             const props = propsFor(node);
             const entries = (props.variables ?? props.inputs) as Record<string, string>[];

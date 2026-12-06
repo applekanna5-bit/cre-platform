@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { articleRoute, isCommunityReview, resolveRelationships } from "@/content/catalog";
 import { compileArticle } from "@/content/compile";
@@ -40,8 +38,9 @@ describe("Group 1 Community Review release", () => {
       .toEqual(published.map(article => article.href));
     for (const article of community) {
       const document = documents.find(item => item.metadata.id === article.id)!;
-      const draft = await readFile(join("docs/editorial-ux/wp04a", article.domain, article.slug + ".mdx"), "utf8");
-      if (article.id !== "WP04A-04") expect(document.body.replaceAll("\r\n", "\n")).toBe(draft.replaceAll("\r\n", "\n"));
+      const markers = [...document.body.matchAll(/<SourceMarker sourceId="([^"]+)" \/>/g)];
+      expect(new Set(markers.map(marker => marker[1]))).toEqual(new Set(article.sources.map(source => source.id)));
+      expect(document.body).not.toContain("<SourceNote");
       expect((await compileArticle(document.body, article, projected)).headings.length).toBeGreaterThan(0);
       expect(article.reviewer).toBeUndefined();
       expect(article.publishedDate).toBeUndefined();

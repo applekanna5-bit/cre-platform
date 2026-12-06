@@ -67,6 +67,13 @@
                                              "kind":  "article",
                                              "id":  "CRE-018"
                                          }
+                          },
+                          {
+                              "purpose":  "deep-dive",
+                              "target":  {
+                                             "kind":  "article",
+                                             "id":  "CRE-025"
+                                         }
                           }
                       ],
     "developmentFixture":  false

@@ -16,6 +16,7 @@ const readingLink = "text-accent-strong underline decoration-border-strong under
 
 export default function Home() {
   const [beginner] = recommendedReading([beginnerArticleId]);
+  const [foundations] = recommendedReading(lifecycle[0].articles);
   const articles = recommendedReading(featured.map(item => item.id));
 
   return <>
@@ -33,8 +34,12 @@ export default function Home() {
         </section>
         <section id="learn" tabIndex={-1} aria-labelledby="start-reading" className="max-w-md border-t-2 border-copper pt-4">
           <h2 id="start-reading" tabIndex={-1} className="font-editorial text-3xl">Start Here</h2>
-          <p className="mt-3 max-w-[44ch] text-muted">Start with the property’s income. This guide explains how potential rent changes after vacancy and other losses, before operating expenses enter the analysis.</p>
-          {beginner && <Link href={beginner.href} className={`mt-3 inline-block py-2 font-semibold ${readingLink}`}>Read how vacancy and losses affect income</Link>}
+          {foundations && <>
+            <p className="mt-3 max-w-[44ch] text-muted">Start with how commercial properties earn money, then follow the people and decisions behind a loan.</p>
+            <Link href={foundations.href} className={`mt-3 inline-block py-2 font-semibold ${readingLink}`}>{foundations.title}</Link>
+            {foundations.communityReview && <p className="text-sm text-muted">Community Review Edition</p>}
+          </>}
+          {beginner && <Link href={beginner.href} className={`mt-2 block py-2 text-sm ${readingLink}`}>Read how vacancy and losses affect income</Link>}
         </section>
       </Container>
     </div>
@@ -44,14 +49,17 @@ export default function Home() {
         <h2 id="lifecycle-title" className="font-editorial text-3xl sm:text-4xl">CRE Loan Lifecycle</h2>
         <p className="mt-3 max-w-[63ch] text-muted">Follow a loan from the initial request to servicing. The steps can vary with the loan’s purpose and the documents that govern it.</p>
         <ol className="mt-7 grid gap-x-12 lg:grid-cols-2">
-          {lifecycle.map((stage, index) => <li key={stage.id} className="grid grid-cols-[2ch_minmax(0,1fr)] gap-4 border-t border-border py-4">
+          {lifecycle.map((stage, index) => {
+            const reading = recommendedReading(stage.articles);
+            return <li key={stage.id} className="grid grid-cols-[2ch_minmax(0,1fr)] gap-4 border-t border-border py-4">
             <span className="pt-2 text-sm font-semibold tabular-nums text-copper-text" aria-hidden="true">{index + 1}</span>
             <div>
               <h3 className="font-editorial text-xl"><Link className={`inline-flex min-h-11 items-center ${readingLink}`} href={`/loan-lifecycle#${stage.id}`}>{stage.title}</Link></h3>
               <p className="max-w-[53ch] text-muted">{stage.description}</p>
-              {recommendedReading(stage.articles).length > 0 && <p className="mt-2 text-sm font-medium text-muted">Reading available</p>}
+              {reading.some(article => article.communityReview) && <p className="mt-2 text-sm font-medium text-muted">Community Review reading available</p>}
+              {reading.some(article => !article.communityReview) && <p className="mt-2 text-sm font-medium text-muted">Published reading available</p>}
             </div>
-          </li>)}
+          </li>})}
         </ol>
       </Container>
     </Section>

@@ -33,19 +33,24 @@ describe("WP02 homepage", () => {
     expect(html).not.toContain("1.43×");
   });
 
-  it("identifies the two lifecycle stages with published reading", () => {
+  it("distinguishes the first two Community Review stages from the published stages", () => {
     const rows = [...html.matchAll(/<li\b[^>]*>[\s\S]*?<\/li>/g)];
-    const withReading = rows.filter(([row]) => row.includes("Reading available"));
-    expect(withReading).toHaveLength(4);
-    expect(withReading[2][0]).toContain("Rent Roll, T-12 and Financial Analysis");
-    expect(withReading[3][0]).toContain("Underwriting, NOI and Loan Sizing");
+    const review = rows.filter(([row]) => row.includes("Community Review reading available"));
+    expect(review).toHaveLength(2);
+    expect(review[0][0]).toContain("CRE Fundamentals and Property Types");
+    expect(review[1][0]).toContain("Loan Request and Preliminary Screening");
+    const published = rows.filter(([row]) => row.includes("Published reading available"));
+    expect(published).toHaveLength(2);
+    expect(published[0][0]).toContain("Rent Roll, T-12 and Financial Analysis");
+    expect(published[1][0]).toContain("Underwriting, NOI and Loan Sizing");
   });
 
   it("links featured articles only through their published canonical paths", () => {
     const allowed = new Set(publicArticles(catalog).map(article => article.href));
     const links = [...html.matchAll(/href="(\/content\/[^"]+)"/g)].map(match => match[1]);
-    expect(links).toHaveLength(4);
-    expect(links.every(link => allowed.has(link))).toBe(true);
+    expect(links).toHaveLength(5);
+    expect(links[0]).toBe("/content/learn/what-is-commercial-real-estate");
+    expect(links.slice(1).every(link => allowed.has(link))).toBe(true);
     expect(html).toContain('href="/library"');
     expect(html).toContain('href="#start-reading"');
     expect(html).toContain('href="/content/underwriting/gross-potential-income-effective-gross-income"');

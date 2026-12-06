@@ -10,6 +10,8 @@ export const metadata = pageMetadata("library");
 
 export default function LibraryPage() {
   const articles = readableArticles(catalog);
+  const published = articles.filter(article => !article.communityReview);
+  const communityReview = articles.filter(article => article.communityReview);
   return <Container>
     <Section aria-labelledby="library-title" className="border-b-2 border-copper">
       <Link href="/" className="mb-6 inline-flex min-h-11 items-center text-sm text-muted underline underline-offset-4">Home</Link>
@@ -20,8 +22,13 @@ export default function LibraryPage() {
       <SearchForm id="library-query" />
     </Section>
     <Section aria-labelledby="research-heading">
-      <div className="mb-7 flex flex-wrap items-baseline justify-between gap-3"><h2 id="research-heading" className="font-editorial text-3xl">Research and guides</h2><p className="text-sm text-muted">{articles.length} {articles.length === 1 ? "article" : "articles"}</p></div>
-      <ArticleList articles={articles} />
+      <h2 id="research-heading" className="mb-7 font-editorial text-3xl">Published research and guides</h2>
+      <ArticleList articles={published} />
     </Section>
+    {communityReview.length > 0 && <Section aria-labelledby="community-review" className="border-t border-border">
+      <h2 id="community-review" className="font-editorial text-3xl">Community Review editions</h2>
+      <p className="mt-3 mb-7 text-muted">Independent practitioner approval is pending. Each guide includes an email link for feedback.</p>
+      <ArticleList articles={communityReview} />
+    </Section>}
   </Container>;
 }
