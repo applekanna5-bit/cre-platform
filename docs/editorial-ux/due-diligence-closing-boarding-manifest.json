@@ -1,0 +1,45 @@
+{
+  "group": "Due Diligence, Closing and Boarding",
+  "status": "pending-independent-approval",
+  "articles": [
+    {
+      "id": "WP04C-03",
+      "draft": "wp04c/financing/third-party-reports-and-due-diligence",
+      "canonical": "/content/financing/third-party-reports-and-due-diligence",
+      "lifecycle": "credit-review",
+      "specialization": "underwriting",
+      "deferArticleLinks": [],
+      "addArticleLinks": []
+    },
+    {
+      "id": "WP04C-04",
+      "draft": "wp04c/financing/commercial-mortgage-loan-closing-and-funding",
+      "canonical": "/content/financing/commercial-mortgage-loan-closing-and-funding",
+      "lifecycle": "closing",
+      "specialization": "financing-markets",
+      "deferArticleLinks": [],
+      "addArticleLinks": []
+    },
+    {
+      "id": "WP04C-05",
+      "draft": "wp04c/financing/loan-boarding-and-transition-to-servicing",
+      "canonical": "/content/financing/loan-boarding-and-transition-to-servicing",
+      "lifecycle": "closing",
+      "specialization": "servicing",
+      "deferArticleLinks": [],
+      "addArticleLinks": [
+        "platform-reserves"
+      ]
+    }
+  ],
+  "addSourceIds": [
+    "interagency-appraisal-evaluation-2010",
+    "wp04c-epa-aai-rule",
+    "wp04c-epa-aai",
+    "wp04c-fannie-survey",
+    "wp04c-fannie-delivery",
+    "wp04c-freddie-delivery",
+    "wp04c-fannie-servicing",
+    "wp04c-fannie-file"
+  ]
+}

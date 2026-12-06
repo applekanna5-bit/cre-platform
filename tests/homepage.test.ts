@@ -36,12 +36,13 @@ describe("WP02 homepage", () => {
   it("distinguishes Community Review reading and established reading by stage", () => {
     const rows = [...html.matchAll(/<li\b[^>]*>[\s\S]*?<\/li>/g)];
     const review = rows.filter(([row]) => row.includes("Community Review reading available"));
-    expect(review).toHaveLength(5);
+    expect(review).toHaveLength(6);
     expect(review[0][0]).toContain("CRE Fundamentals and Property Types");
     expect(review[1][0]).toContain("Loan Request and Preliminary Screening");
     expect(review[2][0]).toContain("Rent Roll, T-12 and Financial Analysis");
     expect(review[3][0]).toContain("Underwriting, NOI and Loan Sizing");
     expect(review[4][0]).toContain("Credit Review, Third-Party Reports and Approval");
+    expect(review[5][0]).toContain("Closing and Funding");
     const published = rows.filter(([row]) => row.includes("Published reading available"));
     expect(published).toHaveLength(2);
     expect(published[0][0]).toContain("Rent Roll, T-12 and Financial Analysis");

@@ -1,9 +1,8 @@
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { articleRoute, buildCatalog, isRenderable, resolveRelationships } from "@/content/catalog";
+import { articleRoute, isCommunityReview, resolveRelationships } from "@/content/catalog";
 import { compileArticle } from "@/content/compile";
-import { projectDeliveryCatalog } from "@/content/delivery";
 import { discoverContent } from "@/content/discovery";
 import { parseArticleMetadata, parseSources } from "@/content/validation";
 
@@ -30,56 +29,32 @@ async function readDrafts(folder: string) {
 }
 
 describe("WP04C lifecycle drafts", () => {
-  it("compiles each guide, resolves packet reading and preserves public delivery", async () => {
-    const [base, prior, drafts, sourceB, sourceC] = await Promise.all([
+  it("compiles each reviewed WP04C body with public sources and related reading", async () => {
+    const [{ catalog }, drafts, sourceC] = await Promise.all([
       discoverContent("content"),
-
-
-      readDrafts(join(editorial, "wp04b", "property-types")),
       readDrafts(join(packet, domain)),
-
-      readJson(join(editorial, "wp04b", "source-records.json")),
       readJson(join(packet, "source-records.json")),
     ]);
 
-    expect(prior).toHaveLength(3);
     expect(drafts.map(({ metadata }) => metadata.id).sort()).toEqual([
       "WP04C-01", "WP04C-02", "WP04C-03", "WP04C-04", "WP04C-05",
     ]);
-    const sources = new Map(base.catalog.sources.map(source => [source.id, source]));
-    for (const source of [...parseSources(sourceB), ...parseSources(sourceC)]) {
-      if (sources.has(source.id)) expect(sources.get(source.id)).toEqual(source);
-      else sources.set(source.id, source);
-    }
-    const pending = drafts.filter(({ metadata }) => !base.catalog.articles.some(article => article.id === metadata.id));
-    const unpublishedPrior = prior.filter(({ metadata }) => !base.catalog.articles.some(article => article.id === metadata.id));
-    const catalog = buildCatalog(
-      [...base.documents, ...unpublishedPrior, ...pending].map(({ metadata }) => metadata),
-      [...sources.values()], base.catalog.knowledge, base.catalog.cases,
-    );
-    for (const { metadata } of [...unpublishedPrior, ...pending]) {
-      expect(metadata.status).toBe("draft");
-      const article = catalog.articles.find(item => item.id === metadata.id)!;
-      expect(isRenderable(article, true, true)).toBe(false);
-    }
-    const publicPaths = new Set(base.catalog.articles.filter(article => isRenderable(article)).map(articleRoute));
-    for (const { metadata, body } of pending) {
-      expect(metadata).toMatchObject({ domain, developmentFixture: false });
+    for (const source of parseSources(sourceC)) expect(catalog.sources.find(item => item.id === source.id)).toEqual(source);
+    const publicPaths = new Set(catalog.articles.map(articleRoute));
+    for (const { metadata, body } of drafts) {
+      expect(metadata).toMatchObject({ domain, developmentFixture: false, status: "draft" });
       expect(metadata.reviewer).toBeUndefined();
       expect(metadata.lastReviewedDate).toBeUndefined();
       expect(metadata.publishedDate).toBeUndefined();
       const article = catalog.articles.find(item => item.id === metadata.id)!;
+      expect(isCommunityReview(article)).toBe(true);
       expect((await compileArticle(body, article, catalog)).headings.length).toBeGreaterThanOrEqual(4);
       const citations = [...body.matchAll(/<SourceNote sourceId="([^"]+)"/g)].map(match => match[1]);
       expect(new Set(citations)).toEqual(new Set(metadata.sourceIds));
       const reading = resolveRelationships(article, catalog);
-      expect(reading.some(link => link.target.id.startsWith("WP04C-") && !link.href)).toBe(true);
-      expect(reading.some(link => link.href && publicPaths.has(link.href))).toBe(true);
+      expect(reading.some(link => link.target.id.startsWith("WP04C-"))).toBe(true);
+      expect(reading.every(link => link.href && publicPaths.has(link.href))).toBe(true);
     }
-    const mode = { fixturesEnabled: false, editorialPreviewEnabled: false };
-    const publicCatalog = projectDeliveryCatalog(base.catalog, mode);
-    expect(publicCatalog.articles).toHaveLength(24);
-    expect(projectDeliveryCatalog(catalog, mode)).toEqual(publicCatalog);
   });
 
   it("reconciles the fictional loan through credit, settlement and the first bill", () => {

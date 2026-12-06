@@ -4,10 +4,10 @@ The [content blueprint](content-blueprint.md#published-teaching-sequence) record
 
 ## Current release position
 
-- **Live** — Eight established articles and ten Community Review editions at baseline `d726b2e2`. The five [Group 2 guides](financial-analysis-credit-manifest.json) are live with independent approval pending.
-- **Editorial inventory** — Eighteen guides remain unpublished in production. The [Group 3 manifest](property-types-manifest.json) selects six Property Types guides for Community Review. Twelve other drafts stay protected in the candidate, including the agency comparison.
-- **Release gate** — Group 3 needs separate owner authorization before a production update. Established publication requires independent sign-off and resolution of substantive findings.
-- **Next implementation priority** — Complete the Group 3 release gate and continue collecting professional feedback. Preserve the closing, financing, agency, servicing and resolution sequence below.
+- **Live** — Eight established articles and sixteen Community Review editions at baseline `0c939a8f`. All six [Property Types guides](property-types-manifest.json) are live with independent approval pending.
+- **Editorial inventory** — Twelve guides remain unpublished in production. The [Group 4 manifest](due-diligence-closing-boarding-manifest.json) selects three for Community Review. Nine drafts stay protected in the candidate, including the agency comparison.
+- **Release gate** — Group 4 needs separate owner authorization before a production update. Established publication requires independent sign-off and resolution of substantive findings.
+- **Next implementation priority** — Complete the Group 4 release gate and continue collecting professional feedback. Preserve the financing, agency, servicing and resolution sequence below.
 - **Resources** — Local validation only. No hosted preview, GitHub Actions run or Hostinger deployment is needed for editorial preparation.
 
 ## Lifecycle

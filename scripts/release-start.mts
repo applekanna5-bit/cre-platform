@@ -28,6 +28,9 @@ export const productionArticlePaths = [
   "/content/property-types/student-and-senior-housing-underwriting",
   "/content/property-types/retail-office-and-industrial-lease-analysis",
   "/content/property-types/hotel-operating-income-and-financing",
+  "/content/financing/third-party-reports-and-due-diligence",
+  "/content/financing/commercial-mortgage-loan-closing-and-funding",
+  "/content/financing/loan-boarding-and-transition-to-servicing",
 ]).sort();
 export const sha256 = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
 export interface ReleaseManifest {

@@ -10,6 +10,7 @@ import { publicArticles, readableArticles } from "@/content/publication";
 import { productionArticlePaths } from "../scripts/release-start.mts";
 import groupTwo from "../docs/editorial-ux/financial-analysis-credit-manifest.json";
 import groupThree from "../docs/editorial-ux/property-types-manifest.json";
+import groupFour from "../docs/editorial-ux/due-diligence-closing-boarding-manifest.json";
 
 const editorial = "docs/editorial-ux";
 const draftFolders = [
@@ -19,8 +20,8 @@ const draftFolders = [
 const mode = { fixturesEnabled: false, editorialPreviewEnabled: false };
 const json = async (path: string): Promise<unknown> => JSON.parse(await readFile(path, "utf8"));
 
-describe("Group 2 and Group 3 Community Review boundaries", () => {
-  it("preserves the reviewed bodies and keeps the other twelve drafts out of public delivery", async () => {
+describe("Community Review publication boundaries", () => {
+  it("preserves the reviewed bodies and keeps the other nine drafts out of public delivery", async () => {
     const [base, draftsByFolder, recordsByPacket] = await Promise.all([
       discoverContent("content"),
       Promise.all(draftFolders.map(async folder => {
@@ -41,22 +42,25 @@ describe("Group 2 and Group 3 Community Review boundaries", () => {
     for (const source of recordsByPacket.flat()) {
       if (!sources.has(source.id)) sources.set(source.id, source);
     }
-    const manifests = [groupTwo, groupThree];
-    const entries = manifests.flatMap(group => group.articles.map(entry => ({ ...entry, specialization: group.specialization })));
+    const manifests = [groupTwo, groupThree, groupFour];
+    const entries = [
+      ...[groupTwo, groupThree].flatMap(group => group.articles.map(entry => ({ ...entry, specialization: group.specialization }))),
+      ...groupFour.articles,
+    ];
     const selected = new Map(entries.map(entry => [entry.id, entry]));
     const protectedDrafts = drafts.filter(doc => !selected.has(doc.input.id));
     const inputs = [...base.documents.map(doc => doc.metadata), ...protectedDrafts.map(doc => doc.input)];
     const catalog = buildCatalog(inputs, [...sources.values()], base.catalog.knowledge, base.catalog.cases);
     const baseline = projectDeliveryCatalog(base.catalog, mode);
     expect(publicArticles(baseline)).toHaveLength(8);
-    expect(readableArticles(baseline).filter(article => article.communityReview)).toHaveLength(16);
+    expect(readableArticles(baseline).filter(article => article.communityReview)).toHaveLength(19);
     expect(baseline.articles.map(articleRoute).sort()).toEqual(productionArticlePaths);
     expect(drafts).toHaveLength(23);
-    expect(protectedDrafts).toHaveLength(12);
+    expect(protectedDrafts).toHaveLength(9);
     expect(drafts.every(({ input }) => input.status === "draft")).toBe(true);
     expect(projectDeliveryCatalog(catalog, mode)).toEqual(baseline);
     expect(manifests.every(group => group.status === "pending-independent-approval")).toBe(true);
-    expect(manifests.map(group => group.articles.length)).toEqual([5, 6]);
+    expect(manifests.map(group => group.articles.length)).toEqual([5, 6, 3]);
     expect(recommendedReading(entries.map(entry => entry.id)).map(article => article.href))
       .toEqual(entries.map(entry => entry.canonical));
 

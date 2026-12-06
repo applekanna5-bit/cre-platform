@@ -29,7 +29,7 @@ describe("Group 1 Community Review release", () => {
     const published = publicArticles(projected);
     expect(published).toHaveLength(8);
     expect(community.map(article => article.id).sort()).toEqual(ids);
-    expect(readableArticles(projected)).toHaveLength(24);
+    expect(readableArticles(projected)).toHaveLength(27);
     expect(searchDocuments.map(article => article.id).sort()).toEqual(projected.articles.map(article => article.id).sort());
 
     const sitemap = publicSeoPages(projected, context, delivery);

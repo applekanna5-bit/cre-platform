@@ -71,7 +71,7 @@
     "id": "wp04c-fannie-delivery",
     "title": "Multifamily Selling and Servicing Guide, Part IV §402.01, Data and Documents",
     "publisher": "Fannie Mae Multifamily",
-    "url": "https://mfguide.fanniemae.com/fnmf-pdf/download/13486",
+    "url": "https://mfguide.fanniemae.com/fnmf-pdf/download/13481#page=3",
     "type": "official-primary",
     "authority": "authoritative",
     "effectiveDate": "2026-06-02",
@@ -85,14 +85,14 @@
     "id": "wp04c-freddie-delivery",
     "title": "Multifamily Seller/Servicer Guide, Chapter 32, Final Delivery Requirements",
     "publisher": "Freddie Mac Multifamily",
-    "url": "https://mf.freddiemac.com/docs/chapters/mf_guide_ch_32.pdf",
+    "url": "https://mf.freddiemac.com/docs/guide_chapter_redlines_04.21.26.pdf#page=117",
     "type": "official-primary",
     "authority": "authoritative",
     "accessedDate": "2026-11-24",
     "reviewedDate": "2026-11-24",
     "updateSensitivity": "U3",
     "synthetic": false,
-    "notes": "Chapter marked Guide Bulletin Update April 21, 2026. Sections 32.3 and 32.11–32.13 distinguish settlement evidence and outstanding items from Freddie Mac purchase settlement."
+    "notes": "Chapter 32 in the official April 21, 2026 bulletin redlines. Verify the operative Chapter 32 and applicable purchase instructions for an actual loan. Sections 32.3 and 32.11–32.13 distinguish settlement evidence and outstanding items from Freddie Mac purchase settlement."
   },
   {
     "id": "wp04c-fannie-servicing",
