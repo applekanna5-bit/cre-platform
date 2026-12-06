@@ -48,20 +48,21 @@ describe("WP04C lifecycle drafts", () => {
     ]);
     const sources = new Map(base.catalog.sources.map(source => [source.id, source]));
     for (const source of [...parseSources(sourceB), ...parseSources(sourceC)]) {
-      expect(sources.has(source.id), source.id).toBe(false);
-      sources.set(source.id, source);
+      if (sources.has(source.id)) expect(sources.get(source.id)).toEqual(source);
+      else sources.set(source.id, source);
     }
+    const pending = drafts.filter(({ metadata }) => !base.catalog.articles.some(article => article.id === metadata.id));
     const catalog = buildCatalog(
-      [...base.documents, ...prior, ...drafts].map(({ metadata }) => metadata),
+      [...base.documents, ...prior, ...pending].map(({ metadata }) => metadata),
       [...sources.values()], base.catalog.knowledge, base.catalog.cases,
     );
-    for (const { metadata } of [...prior, ...drafts]) {
+    for (const { metadata } of [...prior, ...pending]) {
       expect(metadata.status).toBe("draft");
       const article = catalog.articles.find(item => item.id === metadata.id)!;
       expect(isRenderable(article, true, true)).toBe(false);
     }
     const publicPaths = new Set(base.catalog.articles.filter(article => isRenderable(article)).map(articleRoute));
-    for (const { metadata, body } of drafts) {
+    for (const { metadata, body } of pending) {
       expect(metadata).toMatchObject({ domain, developmentFixture: false });
       expect(metadata.reviewer).toBeUndefined();
       expect(metadata.lastReviewedDate).toBeUndefined();
@@ -76,7 +77,7 @@ describe("WP04C lifecycle drafts", () => {
     }
     const mode = { fixturesEnabled: false, editorialPreviewEnabled: false };
     const publicCatalog = projectDeliveryCatalog(base.catalog, mode);
-    expect(publicCatalog.articles).toHaveLength(13);
+    expect(publicCatalog.articles).toHaveLength(18);
     expect(projectDeliveryCatalog(catalog, mode)).toEqual(publicCatalog);
   });
 

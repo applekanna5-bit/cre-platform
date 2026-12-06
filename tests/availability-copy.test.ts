@@ -11,14 +11,14 @@ import { readableArticles } from "@/content/publication";
 describe("published underwriting availability", () => {
   it("assigns each published article to its principal lifecycle stage", () => {
     expect(stages.map(stage => stage.articles)).toEqual([
-      ["WP04A-01", "WP04A-02", "WP04A-03"], ["WP04A-04", "WP04A-05"], ["CRE-006", "CRE-007", "CRE-008", "phase2a-gpr-egi", "CRE-011"],
-      ["CRE-015", "CRE-018", "CRE-025"], [], [], [],
+      ["WP04A-01", "WP04A-02", "WP04A-03"], ["WP04A-04", "WP04A-05"], ["CRE-006", "CRE-007", "CRE-008", "phase2a-gpr-egi", "CRE-011", "platform-expenses", "platform-reserves"],
+      ["CRE-015", "CRE-018", "CRE-025", "platform-sizing"], ["WP04C-01", "WP04C-02"], [], [],
     ]);
   });
 
   it("keeps published and review articles accessible from the lifecycle and specializations", () => {
     const articles = readableArticles(catalog);
-    expect(articles.map(article => article.id).sort()).toEqual(["CRE-006", "CRE-007", "CRE-008", "CRE-011", "CRE-015", "CRE-018", "CRE-025", "WP04A-01", "WP04A-02", "WP04A-03", "WP04A-04", "WP04A-05", "phase2a-gpr-egi"]);
+    expect(articles.map(article => article.id).sort()).toEqual(["CRE-006", "CRE-007", "CRE-008", "CRE-011", "CRE-015", "CRE-018", "CRE-025", "WP04A-01", "WP04A-02", "WP04A-03", "WP04A-04", "WP04A-05", "WP04C-01", "WP04C-02", "phase2a-gpr-egi", "platform-expenses", "platform-reserves", "platform-sizing"]);
     const lifecycle = renderToStaticMarkup(createElement(LoanLifecyclePage));
     const specializations = renderToStaticMarkup(createElement(SpecializationsPage));
     for (const html of [lifecycle, specializations]) {

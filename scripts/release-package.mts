@@ -115,7 +115,7 @@ async function assemble(destination: string) {
   const privateInputs = new Set(documents.filter(d => !catalog.articles.some(a => a.id === d.metadata.id && isPubliclyReadable(a)))
     .flatMap(d => [path.relative(root, d.file).replaceAll("\\", "/"), path.relative(root, d.file).replaceAll("\\", "/").replace(/\.mdx$/, ".json")]));
   const publicSource = Object.fromEntries(Object.entries(allSource).filter(([p]) => !privateInputs.has(p) &&
-    !p.startsWith("tests/") && !p.startsWith("docs/editorial-ux/wp04") && p !== "docs/editorial/CRE-013-editorial-record.md" && p !== "scripts/test-only-date-preview.mts"));
+    !p.startsWith("tests/") && !p.startsWith("docs/editorial-ux/") && p !== "docs/editorial/CRE-013-editorial-record.md" && p !== "scripts/test-only-date-preview.mts"));
   if (production) {
     const denied = ["how-to-analyze-cre-operating-expenses", "capital-expenditures-vs-operating-expenses",
       "fixture-noi-bridge", "fixture-methodology", "fixture-noi", "fixture-loan-sizing", "noi-development-fixture",
@@ -132,7 +132,7 @@ async function assemble(destination: string) {
       contentBodies: projected.articles.map(a => { const doc = documents.find(d => d.metadata.id === a.id)!;
         return { id: a.id, route: "/content/" + a.domain + "/" + a.slug, sha256: api.sha256(readFileSync(doc.file)) }; }) } : {}), buildId, platform: process.platform, architecture: process.arch, node: process.version,
     source: { head: git("rev-parse", "HEAD"), branch: git("branch", "--show-current"),
-      inventory: production ? "Eight published articles and five Community Review Editions" : git("status", "--porcelain=v1", "--untracked-files=all"),
+      inventory: production ? "Eight published articles and ten Community Review Editions" : git("status", "--porcelain=v1", "--untracked-files=all"),
       files: production ? publicSource : allSource },
     snapshot, articlePaths: routes,
     files: Object.fromEntries(api.artifactFiles(destination).map(p => [p, api.sha256(readFileSync(path.join(destination, p)))])),

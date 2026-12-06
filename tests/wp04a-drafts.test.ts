@@ -25,11 +25,11 @@ describe("Group 1 Community Review release", () => {
   it("delivers exactly five review guides and eight published articles with distinct SEO treatment", async () => {
     const { catalog, documents } = await discoverContent("content");
     const projected = projectDeliveryCatalog(catalog, mode);
-    const community = projected.articles.filter(isCommunityReview);
+    const community = projected.articles.filter(article => isCommunityReview(article) && ids.includes(article.id));
     const published = publicArticles(projected);
     expect(published).toHaveLength(8);
     expect(community.map(article => article.id).sort()).toEqual(ids);
-    expect(readableArticles(projected)).toHaveLength(13);
+    expect(readableArticles(projected)).toHaveLength(18);
     expect(searchDocuments.map(article => article.id).sort()).toEqual(projected.articles.map(article => article.id).sort());
 
     const sitemap = publicSeoPages(projected, context, delivery);

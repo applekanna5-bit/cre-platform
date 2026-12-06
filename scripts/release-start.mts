@@ -17,6 +17,11 @@ export const productionArticlePaths = [
   "/content/learn/commercial-mortgage-loan-lifecycle",
   "/content/financing/commercial-real-estate-loan-types-and-transactions",
   "/content/financing/cre-loan-request-preliminary-screening",
+  "/content/underwriting/cre-operating-expense-analysis",
+  "/content/underwriting/cre-capital-expenditures-and-reserves",
+  "/content/underwriting/cre-loan-sizing-across-constraints",
+  "/content/financing/cre-credit-review-and-approval-process",
+  "/content/financing/borrower-sponsor-and-guarantor-analysis",
 ]).sort();
 export const sha256 = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
 export interface ReleaseManifest {

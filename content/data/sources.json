@@ -251,5 +251,45 @@
         "updateSensitivity":  "U3",
         "synthetic":  false,
         "notes":  "Guide index linked the edition marked Guide Bulletin Update 10/20/26. Sections 41.1–41.4 distinguish property assumptions, borrower-interest transfers and consent paths. Section 41.1 discusses ownership transfers alongside supplemental originations. No specific deadline or threshold is asserted."
-    }
+    },
+  {
+    "id": "wp04c-fannie-authority",
+    "title": "Multifamily Selling and Servicing Guide, Delegated Underwriting Overview",
+    "publisher": "Fannie Mae Multifamily",
+    "url": "https://mfguide.fanniemae.com/node/10711",
+    "type": "official-primary",
+    "authority": "authoritative",
+    "accessedDate": "2026-11-24",
+    "reviewedDate": "2026-11-24",
+    "updateSensitivity": "U3",
+    "synthetic": false,
+    "notes": "Lender contract and guide define the boundary of delegated authority. Live guidance, with no universal delegation or waiver rule inferred."
+  },
+  {
+    "id": "wp04c-fannie-forms",
+    "title": "Multifamily Selling and Servicing Guide, Mortgage Loan",
+    "publisher": "Fannie Mae Multifamily",
+    "url": "https://mfguide.fanniemae.com/node/10026",
+    "type": "official-primary",
+    "authority": "authoritative",
+    "accessedDate": "2026-11-24",
+    "reviewedDate": "2026-11-24",
+    "updateSensitivity": "U3",
+    "synthetic": false,
+    "notes": "Supports selection of transaction-specific approved forms and control of modifications. Read the live guide and applicable loan documents."
+  },
+  {
+    "id": "wp04c-bbcms-psa",
+    "title": "BBCMS Mortgage Trust 2024-C24, Pooling and Servicing Agreement",
+    "publisher": "Barclays Commercial Mortgage Securities LLC, via SEC EDGAR",
+    "url": "https://www.sec.gov/Archives/edgar/data/2006370/000153949724000165/exh4-1c24psa.htm",
+    "type": "official-primary",
+    "authority": "authoritative",
+    "effectiveDate": "2024-02-01",
+    "accessedDate": "2026-11-24",
+    "reviewedDate": "2026-11-24",
+    "updateSensitivity": "U2",
+    "synthetic": false,
+    "notes": "Articles II and III illustrate conveyance, mortgage files and servicing roles for this transaction. Effective date cross-checked against the issuer's EDGAR report at accession 0001539497-24-002400."
+  }
 ]

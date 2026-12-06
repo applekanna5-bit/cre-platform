@@ -5,9 +5,9 @@ The [content blueprint](content-blueprint.md#published-teaching-sequence) record
 ## Current release position
 
 - **Live** — Eight established articles and five WP04A Community Review editions at baseline `2e12bc64`. Community Review practitioner approval remains pending.
-- **Editorial inventory** — 23 unpublished guides including the Fannie Mae/Freddie Mac comparison. Five are in the [next release manifest](financial-analysis-credit-manifest.json). Third-party diligence remains in Group 2 but is outside this five-guide release scope.
-- **Release blocker** — Independent practitioner sign-off for each selected guide, resolution of any material reviewer findings, and separate publication authorization. No selected guide is in the public content inventory.
-- **Next implementation priority** — Obtain sign-offs for the five selected guides. Continue the existing property, closing, financing, agency, servicing and resolution sequences below.
+- **Editorial inventory** — 23 guides remain unpublished in production. The [Group 2 manifest](financial-analysis-credit-manifest.json) selects five for the candidate Community Review release. Third-party diligence, the Fannie Mae/Freddie Mac comparison and the other 16 drafts stay protected in the candidate.
+- **Release gate** — The candidate needs separate owner authorization before a production update. The five selected guides retain pending independent practitioner approval. Established publication requires documented sign-off and resolution of substantive findings.
+- **Next implementation priority** — Obtain professional feedback and independent sign-offs for the five selected guides. Continue the property, closing, financing, agency, servicing and resolution sequences below.
 - **Resources** — Local validation only. No hosted preview, GitHub Actions run or Hostinger deployment is needed for editorial preparation.
 
 ## Lifecycle
