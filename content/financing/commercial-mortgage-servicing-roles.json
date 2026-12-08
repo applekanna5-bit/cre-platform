@@ -1,0 +1,69 @@
+{
+  "id": "platform-servicing-roles",
+  "title": "Commercial Mortgage Servicing Roles and Decision Authority",
+  "slug": "commercial-mortgage-servicing-roles",
+  "description": "Find who receives a servicing request, who works on it and who may approve it.",
+  "domain": "financing",
+  "contentType": "guide",
+  "difficulty": "intermediate",
+  "status": "community-review",
+  "author": {
+    "name": "The CRE Ledger Editorial Team"
+  },
+  "propertyTypes": [],
+  "loanProducts": [],
+  "topics": [
+    "servicing-authority",
+    "servicing-transfer"
+  ],
+  "relatedGlossaryTerms": [],
+  "relatedCalculators": [],
+  "relatedContent": [],
+  "sourceIds": [
+    "wp04c-bbcms-psa",
+    "wp04c-fannie-servicing",
+    "platform-bbcms-prospectus"
+  ],
+  "updateSensitivity": "U2",
+  "sourceClasses": [
+    "B"
+  ],
+  "relationships": [
+    {
+      "purpose": "prerequisite",
+      "target": {
+        "kind": "article",
+        "id": "WP04A-02"
+      }
+    },
+    {
+      "purpose": "prerequisite",
+      "target": {
+        "kind": "article",
+        "id": "WP04C-05"
+      }
+    },
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "platform-servicing-operations"
+      }
+    },
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "platform-workouts"
+      }
+    },
+    {
+      "purpose": "prerequisite",
+      "target": {
+        "kind": "article",
+        "id": "platform-cmbs"
+      }
+    }
+  ],
+  "developmentFixture": false
+}

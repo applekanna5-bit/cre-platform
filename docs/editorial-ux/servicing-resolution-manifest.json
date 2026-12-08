@@ -1,0 +1,48 @@
+{
+  "group": "Servicing, Special Servicing and Resolution",
+  "status": "pending-independent-approval",
+  "specialization": "servicing",
+  "articles": [
+    {
+      "id": "platform-servicing-roles",
+      "draft": "platform/financing/commercial-mortgage-servicing-roles",
+      "canonical": "/content/financing/commercial-mortgage-servicing-roles",
+      "lifecycle": "servicing",
+      "deferArticleLinks": [],
+      "addArticleLinks": [
+        "platform-cmbs"
+      ]
+    },
+    {
+      "id": "platform-servicing-operations",
+      "draft": "platform/financing/commercial-mortgage-servicing-operations",
+      "canonical": "/content/financing/commercial-mortgage-servicing-operations",
+      "lifecycle": "servicing",
+      "deferArticleLinks": [],
+      "addArticleLinks": [
+        "platform-assumptions"
+      ]
+    },
+    {
+      "id": "platform-assumptions",
+      "draft": "platform/financing/commercial-mortgage-assumptions-and-transfers",
+      "canonical": "/content/financing/commercial-mortgage-assumptions-and-transfers",
+      "lifecycle": "servicing",
+      "deferArticleLinks": [],
+      "addArticleLinks": []
+    },
+    {
+      "id": "platform-workouts",
+      "draft": "platform/financing/commercial-mortgage-workouts-and-resolution",
+      "canonical": "/content/financing/commercial-mortgage-workouts-and-resolution",
+      "lifecycle": "servicing",
+      "deferArticleLinks": [],
+      "addArticleLinks": [
+        "platform-cmbs"
+      ]
+    }
+  ],
+  "addSourceIds": [
+    "platform-fannie-transfer-form"
+  ]
+}

@@ -12,6 +12,7 @@ import groupTwo from "../docs/editorial-ux/financial-analysis-credit-manifest.js
 import groupThree from "../docs/editorial-ux/property-types-manifest.json";
 import groupFour from "../docs/editorial-ux/due-diligence-closing-boarding-manifest.json";
 import groupFive from "../docs/editorial-ux/financing-capital-markets-manifest.json";
+import groupSix from "../docs/editorial-ux/servicing-resolution-manifest.json";
 
 const editorial = "docs/editorial-ux";
 const draftFolders = [
@@ -22,7 +23,7 @@ const mode = { fixturesEnabled: false, editorialPreviewEnabled: false };
 const json = async (path: string): Promise<unknown> => JSON.parse(await readFile(path, "utf8"));
 
 describe("Community Review publication boundaries", () => {
-  it("preserves the reviewed bodies and keeps the other five drafts out of public delivery", async () => {
+  it("preserves the reviewed bodies and keeps the agency comparison out of public delivery", async () => {
     const [base, draftsByFolder, recordsByPacket] = await Promise.all([
       discoverContent("content"),
       Promise.all(draftFolders.map(async folder => {
@@ -43,9 +44,9 @@ describe("Community Review publication boundaries", () => {
     for (const source of recordsByPacket.flat()) {
       if (!sources.has(source.id)) sources.set(source.id, source);
     }
-    const manifests = [groupTwo, groupThree, groupFour, groupFive];
+    const manifests = [groupTwo, groupThree, groupFour, groupFive, groupSix];
     const entries = [
-      ...[groupTwo, groupThree, groupFive].flatMap(group => group.articles.map(entry => ({ ...entry, specialization: group.specialization }))),
+      ...[groupTwo, groupThree, groupFive, groupSix].flatMap(group => group.articles.map(entry => ({ ...entry, specialization: group.specialization }))),
       ...groupFour.articles,
     ];
     const selected = new Map(entries.map(entry => [entry.id, entry]));
@@ -54,14 +55,14 @@ describe("Community Review publication boundaries", () => {
     const catalog = buildCatalog(inputs, [...sources.values()], base.catalog.knowledge, base.catalog.cases);
     const baseline = projectDeliveryCatalog(base.catalog, mode);
     expect(publicArticles(baseline)).toHaveLength(8);
-    expect(readableArticles(baseline).filter(article => article.communityReview)).toHaveLength(23);
+    expect(readableArticles(baseline).filter(article => article.communityReview)).toHaveLength(27);
     expect(baseline.articles.map(articleRoute).sort()).toEqual(productionArticlePaths);
     expect(drafts).toHaveLength(23);
-    expect(protectedDrafts).toHaveLength(5);
+    expect(protectedDrafts.map(({ input }) => input.slug)).toEqual(["fannie-mae-vs-freddie-mac-conventional-multifamily-acquisition-underwriting"]);
     expect(drafts.every(({ input }) => input.status === "draft")).toBe(true);
     expect(projectDeliveryCatalog(catalog, mode)).toEqual(baseline);
     expect(manifests.every(group => group.status === "pending-independent-approval")).toBe(true);
-    expect(manifests.map(group => group.articles.length)).toEqual([5, 6, 3, 4]);
+    expect(manifests.map(group => group.articles.length)).toEqual([5, 6, 3, 4, 4]);
     expect(recommendedReading(entries.map(entry => entry.id)).map(article => article.href))
       .toEqual(entries.map(entry => entry.canonical));
 

@@ -35,6 +35,10 @@ export const productionArticlePaths = [
   "/content/financing/bridge-construction-and-refinance-execution",
   "/content/financing/whole-loan-sales-and-securitization",
   "/content/financing/cmbs-pooling-tranches-and-reporting",
+  "/content/financing/commercial-mortgage-servicing-roles",
+  "/content/financing/commercial-mortgage-servicing-operations",
+  "/content/financing/commercial-mortgage-assumptions-and-transfers",
+  "/content/financing/commercial-mortgage-workouts-and-resolution",
 ]).sort();
 export const sha256 = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
 export interface ReleaseManifest {

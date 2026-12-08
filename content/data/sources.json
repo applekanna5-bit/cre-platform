@@ -721,5 +721,19 @@
     "updateSensitivity": "U2",
     "synthetic": false,
     "notes": "Effective March 13, 2024. Overview and file index identify loan, property, bond and reconciliation records. Check the version and methodology the governing agreement requires."
+  },
+  {
+    "id": "platform-fannie-transfer-form",
+    "title": "Multifamily Asset Management Delegated Transaction: Transfer/Assumption (Form 4636.TA)",
+    "publisher": "Fannie Mae Multifamily",
+    "url": "https://mfguide.fanniemae.com/system/files/05-07-26-04-31-19-PM/Future%20Clean%20Version%20Form%204636.TA%20-%20Effective%202026-06-02.pdf",
+    "type": "official-primary",
+    "authority": "authoritative",
+    "effectiveDate": "2026-06-02",
+    "accessedDate": "2026-12-08",
+    "reviewedDate": "2026-12-08",
+    "updateSensitivity": "U2",
+    "synthetic": false,
+    "notes": "Effective June 2, 2026. Delegation Determination Questions distinguish review and submission paths. Confirm the applicable form, Guide, contract and signed documents for the individual loan."
   }
 ]

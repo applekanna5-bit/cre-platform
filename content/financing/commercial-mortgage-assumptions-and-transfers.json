@@ -1,0 +1,63 @@
+{
+  "id": "platform-assumptions",
+  "title": "Commercial Mortgage Assumptions and Transfers",
+  "slug": "commercial-mortgage-assumptions-and-transfers",
+  "description": "Identify consent authority and close a borrower or ownership change with the debt in place.",
+  "domain": "financing",
+  "contentType": "guide",
+  "difficulty": "intermediate",
+  "status": "community-review",
+  "author": {
+    "name": "The CRE Ledger Editorial Team"
+  },
+  "propertyTypes": [],
+  "loanProducts": [],
+  "topics": [
+    "loan-assumptions",
+    "ownership-transfers"
+  ],
+  "relatedGlossaryTerms": [],
+  "relatedCalculators": [],
+  "relatedContent": [],
+  "sourceIds": [
+    "freddie-transfer-guide-41",
+    "wp04c-bbcms-psa",
+    "wp04c-fannie-servicing",
+    "platform-fannie-transfer-form"
+  ],
+  "updateSensitivity": "U2",
+  "sourceClasses": [
+    "B"
+  ],
+  "relationships": [
+    {
+      "purpose": "prerequisite",
+      "target": {
+        "kind": "article",
+        "id": "WP04A-04"
+      }
+    },
+    {
+      "purpose": "prerequisite",
+      "target": {
+        "kind": "article",
+        "id": "WP04C-02"
+      }
+    },
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "platform-servicing-roles"
+      }
+    },
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "platform-loan-sales"
+      }
+    }
+  ],
+  "developmentFixture": false
+}

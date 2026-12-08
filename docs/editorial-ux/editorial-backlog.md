@@ -4,10 +4,10 @@ The [content blueprint](content-blueprint.md#published-teaching-sequence) record
 
 ## Current release position
 
-- **Live** — Eight established articles and nineteen Community Review editions at baseline `e08644c`. Group 4 diligence, closing and boarding are live with independent approval pending.
-- **Editorial inventory** — Nine guides remain unpublished in production. The [Group 5 manifest](financing-capital-markets-manifest.json) selects four. The agency comparison and four servicing and resolution guides stay protected in the candidate.
-- **Release gate** — Group 5 needs separate owner authorization before a production update. Established publication requires independent sign-off and resolution of substantive findings.
-- **Next implementation priority** — Complete the Group 5 gate, then continue the existing servicing and resolution sequence. The agency comparison remains on its separate [technical review hold](publication-integration.md#separate-agency-comparison-hold).
+- **Live** — Eight established articles and twenty-three Community Review editions at production baseline `ce2d1b8`.
+- **Editorial inventory** — The [Group 6 manifest](servicing-resolution-manifest.json) selects four of the five remaining drafts. Brookfield Court stays protected.
+- **Release gate** — Group 6 requires separate authorization before a production update. Established publication requires documented independent sign-off.
+- **Next implementation priority** — Prepare Group 6 for the release gate and continue the [agency comparison technical review](publication-integration.md#separate-agency-comparison-hold).
 - **Resources** — Local validation only. No hosted preview, GitHub Actions run or Hostinger deployment is needed for editorial preparation.
 
 ## Lifecycle
@@ -18,8 +18,8 @@ The [content blueprint](content-blueprint.md#published-teaching-sequence) record
 | 02 Loan Request and Preliminary Screening | Two WP04A Community Review editions | Lender and financing guides below | Deeper lender-specific quote examples |
 | 03 Rent Roll, T-12 and Financial Analysis | Five articles on the T-12, rent roll, contract and market rent, GPI and EGI, and revenue underwriting | [Expense analysis](platform/underwriting/cre-operating-expense-analysis.mdx) and [capital and reserves](platform/underwriting/cre-capital-expenditures-and-reserves.mdx) | Agency-specific expense and reserve conventions |
 | 04 Underwriting, NOI and Loan Sizing | NOI, cap rate and DSCR | [Loan sizing across constraints](platform/underwriting/cre-loan-sizing-across-constraints.mdx) | Program-specific cash flow, coverage and additional-debt comparisons |
-| 05 Credit Review, Third-Party Reports and Approval | No primary article | WP04C-01–03 | Product-specific review and documented exceptions as financing guides develop |
-| 06 Closing and Funding | No primary article | WP04C-04–05 | Product-specific handoff differences as financing guides develop |
+| 05 Credit Review, Third-Party Reports and Approval | Three WP04C Community Review editions | WP04C-01–03, independent approval pending | Product-specific review and documented exceptions as financing guides develop |
+| 06 Closing and Funding | Two WP04C Community Review editions | WP04C-04–05, independent approval pending | Product-specific handoff differences as financing guides develop |
 | 07 Loan Servicing, Asset Management and Special Servicing | No primary article | [Servicing authority](platform/financing/commercial-mortgage-servicing-roles.mdx), [payment and monitoring](platform/financing/commercial-mortgage-servicing-operations.mdx), [workouts and resolution](platform/financing/commercial-mortgage-workouts-and-resolution.mdx). WP04C-05 supplies the boarding prerequisite. | [Assumptions and transfers](platform/financing/commercial-mortgage-assumptions-and-transfers.mdx) cross-links to Stage 05–06. Deeper cash-management and jurisdiction-specific resolution examples remain. |
 
 ## Specializations
@@ -29,13 +29,13 @@ The [content blueprint](content-blueprint.md#published-teaching-sequence) record
 | Underwriting | Eight established guides and two WP04A Community Review editions | Expense analysis, capital and reserves, and loan sizing. WP04C-01–03 cross-link from credit. | Agency underwriting comparison |
 | Property Types | Rent roll and contract versus market rent are cross-links | WP04B-01 Conventional Multifamily, WP04B-02 Manufactured Housing Communities, WP04B-03 Affordable Housing, [Student and Senior Housing](platform/property-types/student-and-senior-housing-underwriting.mdx), [Retail, Office and Industrial](platform/property-types/retail-office-and-industrial-lease-analysis.mdx), and [Hotel Operations and Financing](platform/property-types/hotel-operating-income-and-financing.mdx) | Deeper property-specific cases, particularly care cost, office re-leasing and specialized industrial use. |
 | Financing & Markets | DSCR cross-link and three WP04A Community Review editions | WP04C-04 supports the transaction path. [Whole-loan sales and securitization](platform/financing/whole-loan-sales-and-securitization.mdx) and [CMBS pooling and tranches](platform/financing/cmbs-pooling-tranches-and-reporting.mdx) extend it. | [Lender and agency execution](platform/financing/comparing-cre-lenders-and-agency-execution.mdx) and [bridge, construction, refinance and supplemental loans](platform/financing/bridge-construction-and-refinance-execution.mdx) cover the first comparison. Remaining gaps include product-specific agency underwriting, life-company quote detail, and a lengthier CMBS agreement exercise. |
-| Servicing | No primary article | WP04C-05, Stage 07 guides and assumptions and transfers | Borrower consent casework and transaction-specific special servicing |
+| Servicing | WP04C-05 Community Review edition | Four Stage 07 guides prepared in Group 6 | Borrower consent casework and transaction-specific special servicing |
 
 ## Practitioner approval register and publication order
 
 The first five published articles remain in Stage 03, in the established teaching sequence of GPI and EGI, T-12, rent roll, contract versus market rent, and revenue underwriting. Stage 04 retains NOI, capitalization rate and DSCR. Each has Underwriting as its primary specialization. The [content blueprint](content-blueprint.md#published-teaching-sequence) lists their existing article IDs and canonical routes.
 
-Below, numbered groups and row order provide the suggested release sequence. Each draft has one primary stage and specialization. **Reviewed** means ready to send for independent practitioner approval. **Corrected** means a substantive correction was completed and the guide is also ready for that review. The table retains the original 27-guide register. Group 1 is live as Community Review, while Groups 2–6 account for 22 unpublished guides. The separate agency comparison is unpublished as well. No independent reviewer, approval date or disposition is recorded for these guides. The source column identifies evidence for the guide's scoped claims. Examples are fictional.
+Below, numbered groups and row order provide the suggested release sequence. Each draft has one primary stage and specialization. **Reviewed** means ready to send for independent practitioner approval. **Corrected** means a substantive correction was completed and the guide is also ready for that review. The table retains the original 27-guide register. Groups 1–5 are live as Community Review. Group 6 is prepared locally. The separate agency comparison is unpublished as well. No independent reviewer, approval date or disposition is recorded for these guides. The source column identifies evidence for the guide's scoped claims. Examples are fictional.
 
 | Release order and guide | Stage | Primary specialization | Technical review | Independent approval | Source coverage and scope |
 | --- | --- | --- | --- | --- | --- |

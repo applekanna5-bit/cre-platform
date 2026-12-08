@@ -13,11 +13,11 @@ import { projectDeliveryCatalog } from "@/content/delivery";
 
 const discovered = await discoverContent(path.resolve("content"));
 describe("reviewed public-source build boundary", () => {
-  it("accepts only the thirty-one release article pairs and public supporting records", async () => {
+  it("accepts only the thirty-five release article pairs and public supporting records", async () => {
     await expect(assertPublicSource(process.cwd())).resolves.toBeUndefined();
-    expect(discovered.documents).toHaveLength(31);
+    expect(discovered.documents).toHaveLength(35);
     expect(discovered.catalog.articles.every(isPubliclyReadable)).toBe(true);
-    expect(discovered.catalog.sources).toHaveLength(56);
+    expect(discovered.catalog.sources).toHaveLength(57);
     expect(discovered.catalog.knowledge).toHaveLength(0);
     expect(discovered.catalog.cases).toHaveLength(1);
     expect(projectDeliveryCatalog(discovered.catalog, { fixturesEnabled: false, editorialPreviewEnabled: false })).toEqual(discovered.catalog);

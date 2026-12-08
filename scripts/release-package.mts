@@ -132,7 +132,7 @@ async function assemble(destination: string) {
       contentBodies: projected.articles.map(a => { const doc = documents.find(d => d.metadata.id === a.id)!;
         return { id: a.id, route: "/content/" + a.domain + "/" + a.slug, sha256: api.sha256(readFileSync(doc.file)) }; }) } : {}), buildId, platform: process.platform, architecture: process.arch, node: process.version,
     source: { head: git("rev-parse", "HEAD"), branch: git("branch", "--show-current"),
-      inventory: production ? "Eight published articles and twenty-three Community Review Editions" : git("status", "--porcelain=v1", "--untracked-files=all"),
+      inventory: production ? "Eight published articles and twenty-seven Community Review Editions" : git("status", "--porcelain=v1", "--untracked-files=all"),
       files: production ? publicSource : allSource },
     snapshot, articlePaths: routes,
     files: Object.fromEntries(api.artifactFiles(destination).map(p => [p, api.sha256(readFileSync(path.join(destination, p)))])),
