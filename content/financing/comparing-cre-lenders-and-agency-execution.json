@@ -1,0 +1,81 @@
+{
+  "id": "platform-lenders",
+  "title": "Comparing CRE Lenders and Agency Execution",
+  "slug": "comparing-cre-lenders-and-agency-execution",
+  "description": "Compare portfolio lending with Fannie Mae and Freddie Mac Multifamily execution.",
+  "domain": "financing",
+  "contentType": "guide",
+  "difficulty": "intermediate",
+  "status": "community-review",
+  "author": {
+    "name": "The CRE Ledger Editorial Team"
+  },
+  "propertyTypes": [],
+  "loanProducts": [],
+  "topics": [
+    "loan-execution",
+    "portfolio-lending",
+    "agency-lending"
+  ],
+  "relatedGlossaryTerms": [],
+  "relatedCalculators": [],
+  "relatedContent": [],
+  "sourceIds": [
+    "occ-cre-lending-2022",
+    "wp04c-fannie-authority",
+    "freddie-optigo-role",
+    "wp04c-fannie-delivery",
+    "wp04c-freddie-delivery",
+    "platform-freddie-k-deals",
+    "platform-berkadia-preferred"
+  ],
+  "updateSensitivity": "U2",
+  "sourceClasses": [
+    "B"
+  ],
+  "relationships": [
+    {
+      "purpose": "prerequisite",
+      "target": {
+        "kind": "article",
+        "id": "WP04A-04"
+      }
+    },
+    {
+      "purpose": "prerequisite",
+      "target": {
+        "kind": "article",
+        "id": "WP04C-04"
+      }
+    },
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "platform-sizing"
+      }
+    },
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "platform-transition-loans"
+      }
+    },
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "platform-loan-sales"
+      }
+    },
+    {
+      "purpose": "prerequisite",
+      "target": {
+        "kind": "article",
+        "id": "WP04A-05"
+      }
+    }
+  ],
+  "developmentFixture": false
+}

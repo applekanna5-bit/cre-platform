@@ -31,6 +31,10 @@ export const productionArticlePaths = [
   "/content/financing/third-party-reports-and-due-diligence",
   "/content/financing/commercial-mortgage-loan-closing-and-funding",
   "/content/financing/loan-boarding-and-transition-to-servicing",
+  "/content/financing/comparing-cre-lenders-and-agency-execution",
+  "/content/financing/bridge-construction-and-refinance-execution",
+  "/content/financing/whole-loan-sales-and-securitization",
+  "/content/financing/cmbs-pooling-tranches-and-reporting",
 ]).sort();
 export const sha256 = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
 export interface ReleaseManifest {

@@ -25,7 +25,9 @@
     "occ-cre-lending-2022",
     "occ-refinance-risk-2024",
     "fannie-supplemental-sizing",
-    "freddie-supplemental-checklist"
+    "freddie-supplemental-checklist",
+    "platform-freddie-conventional-forward",
+    "platform-newmark-artise"
   ],
   "updateSensitivity": "U2",
   "sourceClasses": [

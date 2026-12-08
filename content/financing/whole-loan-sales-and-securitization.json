@@ -1,0 +1,66 @@
+{
+  "id": "platform-loan-sales",
+  "title": "Whole-Loan Sales and Securitization",
+  "slug": "whole-loan-sales-and-securitization",
+  "description": "Follow a funded mortgage through an investor sale and identify the separate steps of securitization.",
+  "domain": "financing",
+  "contentType": "guide",
+  "difficulty": "intermediate",
+  "status": "community-review",
+  "author": {
+    "name": "The CRE Ledger Editorial Team"
+  },
+  "propertyTypes": [],
+  "loanProducts": [],
+  "topics": [
+    "secondary-market",
+    "whole-loan-sales",
+    "securitization"
+  ],
+  "relatedGlossaryTerms": [],
+  "relatedCalculators": [],
+  "relatedContent": [],
+  "sourceIds": [
+    "platform-bbcms-prospectus",
+    "wp04c-bbcms-psa",
+    "wp04c-fannie-delivery",
+    "platform-bmo-2026-prospectus",
+    "platform-bmo-2026-psa",
+    "platform-bmo-2026-landing-transfer"
+  ],
+  "updateSensitivity": "U2",
+  "sourceClasses": [
+    "B"
+  ],
+  "relationships": [
+    {
+      "purpose": "prerequisite",
+      "target": {
+        "kind": "article",
+        "id": "WP04A-02"
+      }
+    },
+    {
+      "purpose": "prerequisite",
+      "target": {
+        "kind": "article",
+        "id": "WP04C-04"
+      }
+    },
+    {
+      "purpose": "prerequisite",
+      "target": {
+        "kind": "article",
+        "id": "WP04C-05"
+      }
+    },
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "platform-cmbs"
+      }
+    }
+  ],
+  "developmentFixture": false
+}

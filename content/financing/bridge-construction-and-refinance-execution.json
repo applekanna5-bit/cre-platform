@@ -1,0 +1,74 @@
+{
+  "id": "platform-transition-loans",
+  "title": "Bridge, Construction, Refinance and Supplemental Loans",
+  "slug": "bridge-construction-and-refinance-execution",
+  "description": "Evaluate completion funding and refinance readiness for transition and supplemental debt.",
+  "domain": "financing",
+  "contentType": "guide",
+  "difficulty": "intermediate",
+  "status": "community-review",
+  "author": {
+    "name": "The CRE Ledger Editorial Team"
+  },
+  "propertyTypes": [],
+  "loanProducts": [],
+  "topics": [
+    "bridge-lending",
+    "construction-lending",
+    "refinance-risk",
+    "supplemental-financing"
+  ],
+  "relatedGlossaryTerms": [],
+  "relatedCalculators": [],
+  "relatedContent": [],
+  "sourceIds": [
+    "occ-cre-lending-2022",
+    "occ-refinance-risk-2024",
+    "fannie-supplemental-sizing",
+    "freddie-supplemental-checklist",
+    "platform-freddie-conventional-forward",
+    "platform-newmark-artise"
+  ],
+  "updateSensitivity": "U2",
+  "sourceClasses": [
+    "B"
+  ],
+  "relationships": [
+    {
+      "purpose": "prerequisite",
+      "target": {
+        "kind": "article",
+        "id": "WP04A-04"
+      }
+    },
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "platform-lenders"
+      }
+    },
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "platform-sizing"
+      }
+    },
+    {
+      "purpose": "prerequisite",
+      "target": {
+        "kind": "article",
+        "id": "WP04A-05"
+      }
+    },
+    {
+      "purpose": "application",
+      "target": {
+        "kind": "article",
+        "id": "WP04C-01"
+      }
+    }
+  ],
+  "developmentFixture": false
+}

@@ -23,7 +23,10 @@
   "sourceIds": [
     "platform-bbcms-prospectus",
     "wp04c-bbcms-psa",
-    "wp04c-fannie-delivery"
+    "wp04c-fannie-delivery",
+    "platform-bmo-2026-prospectus",
+    "platform-bmo-2026-psa",
+    "platform-bmo-2026-landing-transfer"
   ],
   "updateSensitivity": "U2",
   "sourceClasses": [

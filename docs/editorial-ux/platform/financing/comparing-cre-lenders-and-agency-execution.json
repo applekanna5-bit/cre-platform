@@ -26,7 +26,8 @@
     "freddie-optigo-role",
     "wp04c-fannie-delivery",
     "wp04c-freddie-delivery",
-    "platform-freddie-k-deals"
+    "platform-freddie-k-deals",
+    "platform-berkadia-preferred"
   ],
   "updateSensitivity": "U2",
   "sourceClasses": [

@@ -1,0 +1,62 @@
+{
+  "group": "Financing and Capital Markets",
+  "status": "pending-independent-approval",
+  "specialization": "financing-markets",
+  "articles": [
+    {
+      "id": "platform-lenders",
+      "draft": "platform/financing/comparing-cre-lenders-and-agency-execution",
+      "canonical": "/content/financing/comparing-cre-lenders-and-agency-execution",
+      "lifecycle": "origination",
+      "deferArticleLinks": [],
+      "addArticleLinks": [
+        "WP04A-05"
+      ]
+    },
+    {
+      "id": "platform-transition-loans",
+      "draft": "platform/financing/bridge-construction-and-refinance-execution",
+      "canonical": "/content/financing/bridge-construction-and-refinance-execution",
+      "lifecycle": "origination",
+      "deferArticleLinks": [
+        "platform-workouts"
+      ],
+      "addArticleLinks": [
+        "WP04A-05",
+        "WP04C-01"
+      ]
+    },
+    {
+      "id": "platform-loan-sales",
+      "draft": "platform/financing/whole-loan-sales-and-securitization",
+      "canonical": "/content/financing/whole-loan-sales-and-securitization",
+      "lifecycle": "closing",
+      "deferArticleLinks": [],
+      "addArticleLinks": []
+    },
+    {
+      "id": "platform-cmbs",
+      "draft": "platform/financing/cmbs-pooling-tranches-and-reporting",
+      "canonical": "/content/financing/cmbs-pooling-tranches-and-reporting",
+      "lifecycle": "closing",
+      "deferArticleLinks": [
+        "platform-servicing-roles",
+        "platform-workouts"
+      ],
+      "addArticleLinks": [
+        "WP04C-05"
+      ]
+    }
+  ],
+  "addSourceIds": [
+    "platform-freddie-k-deals",
+    "platform-berkadia-preferred",
+    "platform-freddie-conventional-forward",
+    "platform-newmark-artise",
+    "platform-bbcms-prospectus",
+    "platform-bmo-2026-prospectus",
+    "platform-bmo-2026-psa",
+    "platform-bmo-2026-landing-transfer",
+    "platform-crefc-irp"
+  ]
+}

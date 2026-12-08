@@ -12,8 +12,8 @@ describe("published underwriting availability", () => {
   it("assigns each published article to its principal lifecycle stage", () => {
     expect(stages.map(stage => stage.articles)).toEqual([
       ["WP04A-01", "WP04A-02", "WP04A-03", "WP04B-01", "WP04B-02", "WP04B-03", "platform-student-senior", "platform-commercial-leases", "platform-hospitality"],
-      ["WP04A-04", "WP04A-05"], ["CRE-006", "CRE-007", "CRE-008", "phase2a-gpr-egi", "CRE-011", "platform-expenses", "platform-reserves"],
-      ["CRE-015", "CRE-018", "CRE-025", "platform-sizing"], ["WP04C-01", "WP04C-02", "WP04C-03"], ["WP04C-04", "WP04C-05"], [],
+      ["WP04A-04", "WP04A-05", "platform-lenders", "platform-transition-loans"], ["CRE-006", "CRE-007", "CRE-008", "phase2a-gpr-egi", "CRE-011", "platform-expenses", "platform-reserves"],
+      ["CRE-015", "CRE-018", "CRE-025", "platform-sizing"], ["WP04C-01", "WP04C-02", "WP04C-03"], ["WP04C-04", "WP04C-05", "platform-loan-sales", "platform-cmbs"], [],
     ]);
   });
 
@@ -22,8 +22,8 @@ describe("published underwriting availability", () => {
     expect(articles.map(article => article.id).sort()).toEqual([
       "CRE-006", "CRE-007", "CRE-008", "CRE-011", "CRE-015", "CRE-018", "CRE-025",
       "WP04A-01", "WP04A-02", "WP04A-03", "WP04A-04", "WP04A-05", "WP04B-01", "WP04B-02", "WP04B-03",
-      "WP04C-01", "WP04C-02", "WP04C-03", "WP04C-04", "WP04C-05", "phase2a-gpr-egi", "platform-commercial-leases", "platform-expenses",
-      "platform-hospitality", "platform-reserves", "platform-sizing", "platform-student-senior",
+      "WP04C-01", "WP04C-02", "WP04C-03", "WP04C-04", "WP04C-05", "phase2a-gpr-egi", "platform-cmbs", "platform-commercial-leases", "platform-expenses",
+      "platform-hospitality", "platform-lenders", "platform-loan-sales", "platform-reserves", "platform-sizing", "platform-student-senior", "platform-transition-loans",
     ]);
     const lifecycle = renderToStaticMarkup(createElement(LoanLifecyclePage));
     const specializations = renderToStaticMarkup(createElement(SpecializationsPage));
@@ -44,7 +44,7 @@ describe("published underwriting availability", () => {
       "Loan Servicing, Asset Management and Special Servicing",
     ]);
     expect(lifecycle).toContain('href="/specializations#financing-markets"');
-    expect(specializations).toContain("whole-loan sales");
+    expect(specializations).toContain("Whole-Loan Sales and Securitization");
   });
 
   it("reports eight published guides and keeps trust links in the footer", () => {
