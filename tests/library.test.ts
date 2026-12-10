@@ -12,12 +12,15 @@ vi.mock("@/components/design-preview/living-ledger/assets/living-ledger-multifam
   blurDataURL: "data:image/webp;base64,UklGRg==",
 } }));
 
-describe("Phase 2 public research discovery", () => {
-  it("links every public article from the library and specializations, excluding nonpublic articles", () => {
+async function renderLibrary(category?: string | string[]) {
+  return renderToStaticMarkup(await LibraryPage({ searchParams: Promise.resolve({ category }) }));
+}
+
+describe("Public research discovery", () => {
+  it("links every public article from the library and specializations, excluding nonpublic articles", async () => {
     const articles = readableArticles(catalog);
     expect(articles).toHaveLength(35);
-    for (const Page of [LibraryPage, SpecializationsPage]) {
-      const html = renderToStaticMarkup(createElement(Page));
+    for (const html of [await renderLibrary(), renderToStaticMarkup(createElement(SpecializationsPage))]) {
       for (const article of articles) expect(html).toContain(`href="${article.href}"`);
       for (const article of catalog.articles.filter(item => !articles.some(publicItem => publicItem.id === item.id))) {
         expect(html).not.toContain(article.slug);
@@ -35,8 +38,8 @@ describe("Phase 2 public research discovery", () => {
     expect(html).toContain('dateTime="');
   });
 
-  it("separates review editions from published reading", () => {
-    const html = renderToStaticMarkup(createElement(LibraryPage));
+  it("separates review editions from published reading", async () => {
+    const html = await renderLibrary();
     const [published, review] = html.split(/<section\b[^>]*aria-labelledby="community-review"/);
     expect(published).toContain("Published research and guides");
     expect(review).toContain("Independent practitioner approval is pending.");
@@ -45,5 +48,23 @@ describe("Phase 2 public research discovery", () => {
       expect(article.communityReview ? review : published).toContain(link);
       expect(article.communityReview ? published : review).not.toContain(link);
     }
+  });
+  it("uses bookmarkable categories and keeps each guide in one primary category", async () => {
+    const expected = { learn: 3, underwriting: 11, "property-types": 6, "financing-markets": 10, servicing: 5 };
+    const links = new Set<string>();
+    for (const [category, count] of Object.entries(expected)) {
+      const html = await renderLibrary(category);
+      expect(html).toContain('href="/library?category='+category+'"');
+      expect(html.match(/aria-current="page"/g)).toHaveLength(1);
+      const urls = [...html.matchAll(/href="(\/content\/[^"]+)"/g)].map(match => match[1]);
+      expect(urls).toHaveLength(count);
+      for (const url of urls) {
+        expect(links.has(url)).toBe(false);
+        links.add(url);
+      }
+    }
+    expect(links.size).toBe(35);
+    expect(await renderLibrary(["learn", "servicing"])).toEqual(await renderLibrary());
+    expect(await renderLibrary("unknown")).toEqual(await renderLibrary());
   });
 });

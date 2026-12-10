@@ -36,6 +36,9 @@ describe("published underwriting availability", () => {
     }
     expect(lifecycle.match(/<h2\b/g)).toHaveLength(7);
     expect(lifecycle).toContain("Start with loan boarding");
+    expect(lifecycle.match(/>Start here<\/p>/g)).toHaveLength(6);
+    expect(specializations).toContain("Related underwriting");
+    expect(specializations).toContain("Financing practice and capital markets");
     for (const stage of stages) {
       expect(lifecycle.includes(`aria-labelledby="${stage.id}-reading"`)).toBe(stage.articles.length > 0);
     }
