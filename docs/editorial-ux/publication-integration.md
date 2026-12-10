@@ -4,6 +4,10 @@ The [master tracker](editorial-backlog.md) records the approved sequence. Lifecy
 
 The agency comparison is a separate draft proposed for Stage 04 and Underwriting. [Draft and canonical slug](platform/agency/fannie-mae-vs-freddie-mac-conventional-multifamily-acquisition-underwriting.mdx) · [Dated agency sources](platform/source-records.json)
 
+## Deployed inventory, December 10, 2026
+
+Groups 1–6 and Design V1.1 are live at `1b4e650154d421d7afed1b659d4f131025d5e0b6`. The combined release serves 35 guides, including eight established articles and 27 Community Review editions. The Brookfield Court comparison remains protected. Sections below retain earlier release inventories as historical milestones, followed by their dated source and approval notes. Use the [current tracker](editorial-backlog.md) and [practitioner register](practitioner-approval-register.md) for ongoing review.
+
 ## Coordinated promotion after authorization
 
 1. Select the authorized release group from the master tracker. Copy the selected MDX and sidecar pairs into the existing domain paths under `content/`, keeping domain, slug and ID stable. Community Review carries pending independent approval. Established publication requires documented sign-off and the applicable reviewer and publication metadata.
@@ -15,7 +19,7 @@ The agency comparison is a separate draft proposed for Stage 04 and Underwriting
 
 The [private manifest](financial-analysis-credit-manifest.json) identifies the five candidate MDX and sidecar pairs, canonicals, placements, source additions and article relationships to defer. Read the manifest in order within Stages 03–05. Existing T-12 and revenue guides support the expense bridge. NOI and DSCR support reserves and sizing. The sizing guide leads into the credit memo and the memo directs readers to the borrower support analysis. Third-party diligence remains in the master Group 2 inventory and is outside this promotion scope.
 
-The proposed Community Review candidate uses the five exact draft bodies with `community-review` sidecars. The public source inventory admits only those five additional article pairs and the three sources listed in the manifest. The candidate can serve 18 articles locally. Production stays at eight established articles and five Community Review editions until separate owner authorization. The other 18 drafts stay outside the candidate route, search and sitemap inventories.
+The proposed Community Review candidate uses the five exact draft bodies with `community-review` sidecars. The public source inventory admits only those five additional article pairs and the three sources listed in the manifest. At the Group 2 milestone, the candidate served 18 articles and held 18 other drafts outside discovery. The combined release supersedes that snapshot.
 
 Independent approval is pending for all five. Record reviewer identity, disposition and date before moving a guide from Community Review to established publication. Confirm the expense normalization and reserve treatment against the stated fictional cash-flow basis. Confirm the annual payment basis, value definition and treatment of other debt before applying sizing tests to an actual transaction. For the credit guides, verify the lender contract, applicable agency forms and approval authority, and have counsel review recourse, guarantees and indemnity language for the actual loan.
 
@@ -23,7 +27,7 @@ The technical check used the OCC handbook's 2022 version in its bank-supervisory
 
 ## Property Types
 
-The [Group 3 manifest](property-types-manifest.json) lists the six original MDX bodies and sidecars, canonical paths, source additions and relationship changes. Place the guides in Stage 01 and Property Types. Related reading links to the established analysis guides and the Group 2 expense and reserve guides. The candidate serves 24 articles, including sixteen Community Review editions. The other twelve drafts remain outside the public inventory.
+The [Group 3 manifest](property-types-manifest.json) lists the six original MDX bodies and sidecars, canonical paths, source additions and relationship changes. Place the guides in Stage 01 and Property Types. Related reading links to the established analysis guides and the Group 2 expense and reserve guides. At the Group 3 milestone, 24 articles were accessible, including sixteen Community Review editions. Twelve drafts were still protected.
 
 Independent practitioner approval remains pending. Before established publication, confirm applicable MHC title and collateral treatment, current agency Guide and term-sheet provisions, property-specific Section 42 elections and utility allowances, assistance agreements, and the relevant state requirements for senior housing services. The dated agency materials and fictional examples retain their original scope. [Freddie Mac Guide index](https://mf.freddiemac.com/lenders/guide) · [Internal Revenue Code §42](https://uscode.house.gov/us/usc/119-120/t26/s42/) · [Fannie Mae Seniors Housing](https://multifamily.fanniemae.com/financing-options/seniors-housing)
 
@@ -31,13 +35,13 @@ Independent practitioner approval remains pending. Before established publicatio
 
 The [Group 4 manifest](due-diligence-closing-boarding-manifest.json) lists three WP04C guides. Diligence sits in Stage 05 and Underwriting. Closing and boarding sit in Stage 06, with Financing & Markets and Servicing as their respective specializations. Related reading follows the findings into the closing decision, then follows the funded loan into servicing.
 
-The proposed release retains the original bodies and brings the public inventory to 27 articles, including 19 Community Review editions. Nine drafts remain protected. The Fannie Mae delivery link now points to the dated §402.01 submission section. The Freddie Mac link points to the cited April 2026 redline because the standing Chapter 32 PDF advances to later editions. [Fannie Mae §402.01](https://mfguide.fanniemae.com/fnmf-pdf/download/13481#page=3) · [Freddie Mac April 21, 2026 redlines](https://mf.freddiemac.com/docs/guide_chapter_redlines_04.21.26.pdf#page=117)
+The Group 4 milestone retained the original bodies and brought the inventory to 27 articles, including 19 Community Review editions. Nine drafts were still protected. The Fannie Mae delivery link now points to the dated §402.01 submission section. The Freddie Mac link points to the cited April 2026 redline because the standing Chapter 32 PDF advances to later editions. [Fannie Mae §402.01](https://mfguide.fanniemae.com/fnmf-pdf/download/13481#page=3) · [Freddie Mac April 21, 2026 redlines](https://mf.freddiemac.com/docs/guide_chapter_redlines_04.21.26.pdf#page=117)
 
 Independent sign-off is pending. Confirm appraisal engagement and reliance rules, the purchaser's environmental inquiry timing, the operative survey and title requirements, and transaction-specific funding, escrow, custody and servicing authority. The BBCMS agreement illustrates a single execution. The shopping-center settlement and first bill are fictional portfolio examples. [Interagency appraisal guidelines](https://www.occ.gov/news-issuances/federal-register/2010/75fr77450.pdf) · [EPA AAI](https://www.epa.gov/brownfields/brownfields-all-appropriate-inquiries) · [Fannie Mae Survey Standards](https://mfguide.fanniemae.com/node/23546) · [BBCMS agreement filing](https://www.sec.gov/Archives/edgar/data/2006370/000153949724000165/exh4-1c24psa.htm)
 
 ## Financing and Capital Markets
 
-The [Group 5 manifest](financing-capital-markets-manifest.json) lists four routes, source additions and reading placements. The candidate contains 31 accessible articles, including 23 Community Review editions. Five drafts remain protected. Independent review is pending for quote assumptions, capital-stack and agency consent terms, and deal-specific servicing, advances, loss allocations and reporting.
+The [Group 5 manifest](financing-capital-markets-manifest.json) lists four routes, source additions and reading placements. The Group 5 milestone contained 31 accessible articles, including 23 Community Review editions. Five drafts were still protected. Independent review is pending for quote assumptions, capital-stack and agency consent terms, and deal-specific servicing, advances, loss allocations and reporting.
 
 ### Research reconciliation, accessed December 8, 2026
 
@@ -58,14 +62,14 @@ Brookfield Court stays unpublished. The reconciled teaching results remain appro
 
 ## Servicing, Special Servicing and Resolution
 
-The [Group 6 manifest](servicing-resolution-manifest.json) places the four guides in Stage 07 and Servicing. Loan Boarding leads into servicing roles and operations. Whole-loan sales and CMBS reporting connect to transfers, delegated authority and workout decisions. The candidate has 35 accessible guides, including 27 Community Review editions. Brookfield Court remains protected.
+The [Group 6 manifest](servicing-resolution-manifest.json) places the four guides in Stage 07 and Servicing. Loan Boarding leads into servicing roles and operations. Whole-loan sales and CMBS reporting connect to transfers, delegated authority and workout decisions. The combined release has 35 accessible guides, including 27 Community Review editions. Brookfield Court remains protected.
 
 | Source checked December 8, 2026 | Applicability and editorial result |
 | --- | --- |
 | [BBCMS 2024-C24 PSA](https://www.sec.gov/Archives/edgar/data/2006370/000153949724000165/exh4-1c24psa.htm), dated February 1, 2024, Article I, §§3.19 and 6.08(a); [filed prospectus](https://www.sec.gov/Archives/edgar/data/2006370/000153949724000163/n3951_x12-424b2.htm) | Identifies servicing transfers, major decisions and control rights for this trust. The roles guide separates processing, review and decision authority. Actual authority depends on the loan, operative agreement, control status and any applicable companion-loan terms. |
 | [Freddie Mac Multifamily Chapter 41](https://mf.freddiemac.com/docs/chapters/mf_guide_ch_41.pdf), §§41.3–41.4; [October 20, 2026 bulletin](https://mf.freddiemac.com/news/2026/20261020-october-20-guide-bulletin) | Distinguishes transfers permitted subject to conditions from transfers that require approval. Confirm the operative Guide, forms and executed documents before setting a consent path or assuming a guarantor release. |
 | [Fannie Mae Multifamily Servicing Guide §402.01](https://mfguide.fanniemae.com/node/6546) and [Form 4636.TA, effective June 2, 2026](https://mfguide.fanniemae.com/system/files/05-07-26-04-31-19-PM/Future%20Clean%20Version%20Form%204636.TA%20-%20Effective%202026-06-02.pdf#page=11) | Supports the submission path and dated transfer/assumption request form. Verify the applicable edition, product, delegation and releases for the actual loan. |
-| [Interagency workout policy statement](https://www.govinfo.gov/content/pkg/FR-2023-07-06/pdf/2023-14264.pdf), July 6, 2023, supervisory principles and classification discussion | Applies in its supervisory context for regulated financial institutions. The workout guide keeps the fictional discounted recoveries separate from contractual CMBS decision standards. |
+| [Interagency workout policy statement](https://www.govinfo.gov/content/pkg/FR-2023-07-06/pdf/2023-14247.pdf), July 6, 2023, supervisory principles and classification discussion | Applies in its supervisory context for regulated financial institutions. The workout guide keeps the fictional discounted recoveries separate from contractual CMBS decision standards. |
 | [CREFC IRP v8.4](https://www.crefc.org/cre/cre/content/learn/irp/archives/crefc-irp-8-4.aspx), effective March 13, 2024 | Provides dated investor reporting context. The applicable agreement determines the reporting package and assigns responsibility. |
 
 Independent practitioner approval is pending for all four guides. Review the loan-specific path for delegated reserve releases, partial payments, cash management, ownership changes and guarantor releases. Confirm the applicable PSA control and transfer events, advance and recovery standards, and jurisdiction-specific resolution paths before established publication.
