@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/primitives";
-import { recommendedReading } from "@/config/learning";
+import { recommendedReading, specializations } from "@/config/learning";
 import type { PublicArticle } from "@/content/publication";
 import { ArticleList } from "./article-list";
+
+const servicingPath = specializations.find(topic => topic.id === "servicing");
 
 function readingGroups(topic: string, articles: readonly PublicArticle[], sequential: boolean) {
   const split = (title: string, related: string, test: (article: PublicArticle) => boolean) => [
@@ -13,7 +15,7 @@ function readingGroups(topic: string, articles: readonly PublicArticle[], sequen
   if (!sequential && topic === "financing-markets") return split("Foundations", "Financing practice and capital markets", article => article.difficulty === "foundational");
   if (sequential && topic === "fundamentals") return split("Reading sequence", "Related reading by property type", article => article.domain !== "property-types");
   if (sequential && topic === "closing") return split("Reading sequence", "Related reading in capital markets", article => article.id !== "platform-loan-sales" && article.id !== "platform-cmbs");
-  return [{ title: sequential ? "Reading sequence" : "Available reading", articles }];
+  return [{ title: sequential || topic === "servicing" ? "Reading sequence" : "Available reading", articles }];
 }
 
 export function LearningTopics({ title, description, topics, sequential = false }: {
@@ -34,7 +36,8 @@ export function LearningTopics({ title, description, topics, sequential = false 
     </nav>
     <div className="grid gap-5">
       {topics.map((topic, index) => {
-        const articles = recommendedReading(topic.articles);
+        const servicing = topic.id === "servicing";
+        const articles = recommendedReading(servicing && servicingPath ? servicingPath.articles : topic.articles);
         const groups = readingGroups(topic.id, articles, sequential);
         return <section key={topic.id} aria-labelledby={topic.id} className="border-t border-border pt-4">
           {sequential && <p className="text-xs font-semibold uppercase text-copper-text">Stage {String(index + 1).padStart(2, "0")}</p>}
@@ -44,10 +47,18 @@ export function LearningTopics({ title, description, topics, sequential = false 
             const id = `${topic.id}-reading${groupIndex ? "-related" : ""}`;
             return <div key={group.title} className="mt-3">
               <h3 id={id} className="mb-2 text-sm font-semibold text-accent">{group.title}</h3>
-              <ArticleList articles={group.articles} labelId={id} nested ordered={sequential && groupIndex === 0} firstLabel={sequential && groupIndex === 0 ? "Start here" : undefined} />
+              <ArticleList articles={group.articles} labelId={id} nested ordered={(sequential || servicing) && groupIndex === 0} firstLabel={(sequential || servicing) && groupIndex === 0 ? "Start here" : undefined} />
             </div>;
           })}
-          {!articles.length && <p className="mt-2 text-sm text-muted">Start with loan boarding in <Link className="font-semibold text-accent underline underline-offset-4" href="/specializations#servicing">the Servicing pathway</Link>.</p>}
+
+          {servicing && <div className="mt-4">
+            <h3 className="text-sm font-semibold text-accent">Related reading</h3>
+            <ul className="flex flex-wrap gap-x-5">
+              {recommendedReading(["WP04C-04", "platform-loan-sales", "platform-cmbs"]).map(article =>
+                <li key={article.id}><Link className="inline-flex min-h-11 items-center text-sm text-accent underline underline-offset-4" href={article.href}>{article.title}</Link></li>
+              )}
+            </ul>
+          </div>}
           {sequential && topic.id === "closing" && <Link className="mt-2 inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4" href="/specializations#financing-markets">Explore Financing &amp; Markets</Link>}
         </section>;
       })}

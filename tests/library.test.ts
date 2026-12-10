@@ -64,6 +64,12 @@ describe("Public research discovery", () => {
       }
     }
     expect(links.size).toBe(35);
+    const servicing = await renderLibrary("servicing");
+    expect([...servicing.matchAll(/href="(\/content\/[^"]+)"/g)].map(match => match[1].split("/").at(-1))).toEqual([
+      "loan-boarding-and-transition-to-servicing", "commercial-mortgage-servicing-roles",
+      "commercial-mortgage-servicing-operations", "commercial-mortgage-assumptions-and-transfers",
+      "commercial-mortgage-workouts-and-resolution",
+    ]);
     expect(await renderLibrary(["learn", "servicing"])).toEqual(await renderLibrary());
     expect(await renderLibrary("unknown")).toEqual(await renderLibrary());
   });

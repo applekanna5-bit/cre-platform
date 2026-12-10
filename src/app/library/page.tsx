@@ -2,7 +2,7 @@ import Link from "next/link";
 import { pageMetadata } from "@/seo/metadata";
 import { catalog } from "@/content/.generated";
 import { readableArticles, type PublicArticle } from "@/content/publication";
-import { specializations } from "@/config/learning";
+import { recommendedReading, specializations } from "@/config/learning";
 import { ArticleList } from "@/components/content/article-list";
 import { Container } from "@/components/ui/primitives";
 import { SearchForm } from "@/components/search/search-form";
@@ -14,7 +14,8 @@ const categories = [
   { id: "learn", title: "CRE Fundamentals" },
   ...specializations.map(({ id, title }) => ({ id, title })),
 ];
-const servicing = new Set<string>(specializations.find(topic => topic.id === "servicing")?.articles);
+const servicingIds = specializations.find(topic => topic.id === "servicing")?.articles ?? [];
+const servicing = new Set<string>(servicingIds);
 
 function primaryCategory(article: PublicArticle) {
   if (servicing.has(article.id)) return "servicing";
@@ -26,7 +27,8 @@ export default async function LibraryPage({ searchParams }: {
 }) {
   const { category } = await searchParams;
   const selected = categories.find(item => item.id === category) ?? categories[0];
-  const articles = readableArticles(catalog).filter(article => selected.id === "all" || primaryCategory(article) === selected.id);
+  const articles = selected.id === "servicing" ? recommendedReading(servicingIds)
+    : readableArticles(catalog).filter(article => selected.id === "all" || primaryCategory(article) === selected.id);
   const sections = [
     { id: "published-research", title: "Published research and guides", articles: articles.filter(article => !article.communityReview) },
     { id: "community-review", title: "Community Review editions", articles: articles.filter(article => article.communityReview) },

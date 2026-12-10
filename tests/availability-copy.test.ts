@@ -35,8 +35,22 @@ describe("published underwriting availability", () => {
       expect(hrefs.every(href => articles.some(article => article.href === href))).toBe(true);
     }
     expect(lifecycle.match(/<h2\b/g)).toHaveLength(7);
-    expect(lifecycle).toContain("Start with loan boarding");
-    expect(lifecycle.match(/>Start here<\/p>/g)).toHaveLength(6);
+    expect(lifecycle.match(/>Start here<\/p>/g)).toHaveLength(7);
+
+    for (const html of [lifecycle, specializations]) {
+      const servicing = html.split('aria-labelledby="servicing"')[1];
+      const links = [...servicing.matchAll(/href="(\/content\/[^"]+)"/g)].map(match => match[1]);
+      expect(links.map(link => link.split("/").at(-1))).toEqual([
+        "loan-boarding-and-transition-to-servicing",
+        "commercial-mortgage-servicing-roles",
+        "commercial-mortgage-servicing-operations",
+        "commercial-mortgage-assumptions-and-transfers",
+        "commercial-mortgage-workouts-and-resolution",
+        "commercial-mortgage-loan-closing-and-funding",
+        "whole-loan-sales-and-securitization",
+        "cmbs-pooling-tranches-and-reporting",
+      ]);
+    }
     expect(specializations).toContain("Related underwriting");
     expect(specializations).toContain("Financing practice and capital markets");
     for (const stage of stages) {
