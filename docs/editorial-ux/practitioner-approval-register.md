@@ -34,6 +34,30 @@ For every row, the named reviewer is unassigned in the records examined, the ind
 | [platform-assumptions](https://thecreledger.com/content/financing/commercial-mortgage-assumptions-and-transfers) | Scoped audit complete | [freddie-transfer-guide-41](#freddie-transfer-guide-41), [wp04c-bbcms-psa](#wp04c-bbcms-psa), [wp04c-fannie-servicing](#wp04c-fannie-servicing), [platform-fannie-transfer-form](#platform-fannie-transfer-form) | Agency asset manager and lender counsel | Confirm the precise transfer class, preserved obligations, authority, releases and consent conditions. | No public edit established. See the scoped review question. |
 | [platform-workouts](https://thecreledger.com/content/financing/commercial-mortgage-workouts-and-resolution) | Scoped audit complete | [wp04c-bbcms-psa](#wp04c-bbcms-psa), [interagency-cre-workouts-2023](#interagency-cre-workouts-2023), [platform-bbcms-prospectus](#platform-bbcms-prospectus) | Special servicer and workout counsel | Confirm the applicable recovery standard, discount convention, advances, foreclosure timeline and supervisory scope. | No public edit established. See the scoped review question. |
 
+## Phase 7A review packages
+
+These six assignments cover all 27 guides exactly once. The [guide register above](#practitioner-approval-register) gives each ID’s canonical URL, individual technical question, discipline and source editions. Use those rows together with the checks below. Technical preparation is complete for routing. Independent review has not begun in the records available here.
+
+| Package | Assigned article IDs | Independent checks and scope |
+| --- | --- | --- |
+| Fundamentals and origination | WP04A-01, WP04A-02, WP04A-03, WP04A-04, WP04A-05 | Recheck $360k NOI and $340k reserve-adjusted NCF, $3.3m screening equity and $5.75m combined debt. Separate the $180k lifecycle roof example from the closing case. Verify the June 2, 2026 Fannie supplemental provisions and named SEC agreement scope. |
+| Property financial analysis and underwriting | platform-expenses, platform-reserves, platform-sizing | Rework $295k normalized expenses, $465k NOI and $440k NCF, then test the three sizing ceilings and change in the binding constraint. The OCC 2022 handbook describes supervisory context and uses its own stabilized NOI convention. |
+| Property types and agency financing | WP04B-01, WP04B-02, WP04B-03, platform-student-senior, platform-commercial-leases, platform-hospitality | Recheck multifamily $1.112m NOI and 1.33× coverage, MHC $405.2k site-only NOI, LIHTC $1,060 lease-rent example, student $1.36m contracted rent, $30k retail co-tenancy reduction and hotel $98 RevPAR. Confirm operative agency terms, home-title requirements, §42 and actual subsidy and lease terms. |
+| Credit, diligence and closing | WP04C-01, WP04C-02, WP04C-03, WP04C-04 | Reconcile 1.40×/1.10× coverage, $300k post-commitment sponsor liquidity and $8.2m settlement uses. Test authority and sponsor obligations against executed documents. Preserve EPA acquisition timing, the 2010 appraisal guidance scope and dated Fannie/Freddie delivery and survey distinctions. |
+| Financing and capital markets | platform-lenders, platform-transition-loans, platform-loan-sales, platform-cmbs | Check the $300k construction gap, $50k refinance equity gap, and the fictional waterfall ending at $72m senior and zero junior. Distinguish dated Freddie §17A, the April 2026 lender-specific example, BBCMS 2024-C24 and BMO 2026-5C16 terms, and archived CREFC v8.4 reporting requirements. |
+| Servicing, special servicing and resolution | WP04C-05, platform-servicing-roles, platform-servicing-operations, platform-assumptions, platform-workouts | Rework the $31,166.67 bill, $2,000 billed shortage, $45k escrow balance, $2.1m buyer funds, $300k maturity gap and $3.94m/$3.90m present values. Distinguish borrower setup from billing exceptions and check authority against BBCMS §§3.19 and 6.08, October 2026 Freddie Chapter 41, dated Fannie Form 4636.TA and the July 2023 supervisory statement. |
+
+Record each review on its existing guide row. Proposed fields are reviewer name and relevant discipline, review date, Guide or contract edition and scope, example checks, disposition (approve, approve with changes, return for revision, or outside scope), required corrections, completion evidence and separate publication eligibility. Leave fields blank or pending until evidenced.
+
+### Brookfield Court lender-verification checklist
+
+1. Confirm the product, transaction date, 150-unit conventional acquisition eligibility, qualifying price/value, amortization, quote and any lender overlays or waivers.
+2. Obtain the operative Fannie Form 4660 tier, underwriting floor, level payment basis, DSCR and LTV rules and evidence of the lender’s authority.
+3. Obtain the Freddie Mac Conventional Cash line-level worksheet showing the coverage numerator and payment basis. Confirm concessions, bad debt and vacancy treatment without double deduction.
+4. On both paths reconcile parking and other income, contract and market management fees, actual and underwritten reserve treatment, and any separately funded escrow. Confirm applicable editions and permitted exceptions.
+5. Obtain applicable refinance and exit-test worksheets, including maturity balloon, forward NCF, stressed rates and value, takeout coverage and payoff costs. Record the actual lender response and material limitations.
+6. Keep the illustrative $18.372 million and $19.200 million results and the draft hold until the evidence is available and independent sign-off and publication authorization are documented. Public Guide extracts are supporting evidence only.
+
 ## Source editions
 
 Dates reproduce catalog provenance. An access date does not certify an operative edition. Use the [audit source checks](seven-stage-quality-audit.md#primary-source-checks) and executed documents for applicability.

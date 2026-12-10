@@ -30,6 +30,7 @@
     "B"
   ],
   "relationships": [
+    { "purpose": "deep-dive", "target": { "kind": "article", "id": "WP04C-03" } },
     {
       "purpose": "prerequisite",
       "target": {

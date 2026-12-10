@@ -42,6 +42,7 @@
     "C"
   ],
   "relationships": [
+    { "purpose": "deep-dive", "target": { "kind": "article", "id": "CRE-011" } },
     {
       "purpose": "prerequisite",
       "target": {

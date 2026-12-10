@@ -36,6 +36,7 @@
     "B"
   ],
   "relationships": [
+    { "purpose": "deep-dive", "target": { "kind": "article", "id": "CRE-006" } },
     {
       "purpose": "deep-dive",
       "target": {

@@ -41,6 +41,7 @@
     "C"
   ],
   "relationships": [
+    { "purpose": "prerequisite", "target": { "kind": "article", "id": "phase2a-gpr-egi" } },
     {
       "purpose": "application",
       "target": {

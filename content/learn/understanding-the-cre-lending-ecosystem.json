@@ -46,6 +46,7 @@
                           "B"
                       ],
     "relationships":  [
+                          { "purpose": "deep-dive", "target": { "kind": "article", "id": "platform-servicing-roles" } },
                           {
                               "purpose":  "prerequisite",
                               "target":  {

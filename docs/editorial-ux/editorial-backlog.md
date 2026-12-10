@@ -6,6 +6,7 @@ The [content blueprint](content-blueprint.md#published-teaching-sequence) record
 
 - **Live** — Design V1.1 and Groups 1–6 at `1b4e650154d421d7afed1b659d4f131025d5e0b6`. The deployed inventory has 35 accessible guides, including eight established articles and 27 Community Review editions.
 - **Approval** — The [consolidated practitioner register](practitioner-approval-register.md) is the working record. All 27 Community Review guides remain pending independent sign-off. The Brookfield Court comparison is the one protected draft.
+- **Phase 7A** — Local dated-reference and learning-path corrections are recorded in the [disposition table](seven-stage-quality-audit.md#phase-7a-disposition). The [review packages](practitioner-approval-register.md#phase-7a-review-packages) await independent reviewers. Production remains at the combined release.
 - **Next priority** — Work through the [Phase 7 audit](seven-stage-quality-audit.md) in severity order, obtain independent practitioner review and keep the [agency comparison](seven-stage-quality-audit.md#brookfield-court-technical-hold) protected.
 - **Resources** — Administrative updates require local checks only. Content, publication status, routes and deployment remain at the verified baseline.
 
