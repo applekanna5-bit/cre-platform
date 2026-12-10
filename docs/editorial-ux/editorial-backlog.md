@@ -10,6 +10,9 @@ The [content blueprint](content-blueprint.md#published-teaching-sequence) record
 - **Next priority** — Work through the [Phase 7 audit](seven-stage-quality-audit.md) in severity order, obtain independent practitioner review and keep the [agency comparison](seven-stage-quality-audit.md#brookfield-court-technical-hold) protected.
 - **Resources** — Administrative updates require local checks only. Content, publication status, routes and deployment remain at the verified baseline.
 
+
+Phase 7B checked the five outstanding technical findings against dated official sources and prepared independent specialist packets. Transaction applicability and sign-off remain pending. See the [evidence matrix](seven-stage-quality-audit.md#phase-7b-source-evidence-matrix) and [review packets](practitioner-approval-register.md#phase-7b-specialist-packets).
+
 ## Lifecycle and specializations
 
 The [Phase 7 coverage matrix](seven-stage-quality-audit.md#coverage-matrix) records counts and handoffs across all seven stages and four specializations. Stage 07 has four primary guides and starts with loan boarding from Stage 06. The Property Types library has six primary guides, while the Underwriting, Financing & Markets and Servicing specializations link across stages where the reading serves more than one decision.
