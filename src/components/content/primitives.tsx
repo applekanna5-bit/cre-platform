@@ -73,7 +73,7 @@ export function SourceMarker({ source, number }: { source: ContentSource; number
 
 export function Sources({ sources }: { sources: readonly ContentSource[] }) {
   if (!sources.length) return null;
-  return <section aria-labelledby="article-sources" className="mt-12 border-t border-border-strong pt-6">
+  return <section aria-labelledby="article-sources" className="mt-9 rounded-panel border border-border bg-elevated p-4 sm:p-6">
     <h2 id="article-sources" tabIndex={-1} className="font-editorial text-2xl">Sources and provenance</h2>
     <ol className="mt-5 grid gap-5">{sources.map(source => <li key={source.id} id={`source-${source.id}`} tabIndex={-1} className="scroll-mt-8 border-b border-border pb-5 text-sm">
       <p className="font-semibold">{source.title}</p>
@@ -91,7 +91,7 @@ export function Sources({ sources }: { sources: readonly ContentSource[] }) {
 const purposeLabels = { prerequisite: "Background reading", "deep-dive": "Read next", application: "Application", tool: "Tool" } as const;
 export function RelationshipNavigation({ relationships }: { relationships: readonly ResolvedRelationship[] }) {
   if (!relationships.length) return null;
-  return <nav aria-labelledby="article-relationships" className="mt-10 border-t border-border-strong pt-6">
+  return <nav aria-labelledby="article-relationships" className="mt-6 rounded-panel border border-border bg-elevated p-4 sm:p-6">
     <h2 id="article-relationships" tabIndex={-1} className="font-editorial text-2xl">Related reading</h2>
     <ul className="mt-4 divide-y divide-border">{relationships.map(relation => <li key={`${relation.purpose}:${relation.target.kind}:${relation.target.id}`} className="py-4">
       <p className="text-xs font-semibold uppercase tracking-wider text-steel">{purposeLabels[relation.purpose]}</p>

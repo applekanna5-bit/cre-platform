@@ -5,7 +5,7 @@ function classes(...values: (string | undefined)[]) {
 }
 
 const widths = {
-  wide: "max-w-[var(--page-container-width,80rem)]",
+  wide: "max-w-[1180px]",
   content: "max-w-5xl",
   reading: "max-w-[68ch]",
 };
@@ -15,11 +15,11 @@ export function Container({
   className,
   ...props
 }: ComponentPropsWithoutRef<"div"> & { width?: keyof typeof widths }) {
-  return <div className={classes("mx-auto w-full px-5 sm:px-8", widths[width], className)} {...props} />;
+  return <div className={classes("mx-auto w-[calc(100%-30px)] min-[701px]:w-[calc(100%-48px)]", widths[width], className)} {...props} />;
 }
 
 export function Section({ className, ...props }: ComponentPropsWithoutRef<"section">) {
-  return <section className={classes("py-10 sm:py-14", className)} {...props} />;
+  return <section className={classes("py-6 sm:py-8", className)} {...props} />;
 }
 
 export function Eyebrow({ tone = "default", className, ...props }: ComponentPropsWithoutRef<"p"> & { tone?: "default" | "analytical" }) {

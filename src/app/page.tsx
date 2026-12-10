@@ -1,94 +1,97 @@
 import Link from "next/link";
 import { pageMetadata } from "@/seo/metadata";
-import { Container, Section } from "@/components/ui/primitives";
-import { beginnerArticleId, lifecycle, recommendedReading, specializations } from "@/config/learning";
+import { Container } from "@/components/ui/primitives";
+import { lifecycle, recommendedReading } from "@/config/learning";
 import { HomepageUnderwriting } from "@/components/home/homepage-underwriting";
+import styles from "./homepage.module.css";
 
 export const metadata = pageMetadata("home");
 
-const featured = [
-  { id: "CRE-007", reason: "Use a lease schedule to investigate occupancy, concessions, and upcoming expirations." },
-  { id: "CRE-015", reason: "See how an analyst moves from reported results to a supportable estimate of net operating income." },
-  { id: "CRE-025", reason: "Check which cash flow and payments a coverage multiple actually compares." },
-];
-
-const readingLink = "text-accent-strong underline decoration-border-strong underline-offset-4 hover:decoration-copper";
+const stages = [
+  ["CRE fundamentals", "Property, ownership, participants and income."],
+  ["Origination & screening", "Loan requests and preliminary evaluation."],
+  ["Financial analysis", "Rent rolls, T-12s and property cash flow."],
+  ["Underwriting & sizing", "Collateral, coverage, leverage and risk."],
+  ["Credit review", "Sponsors, diligence, approval and conditions."],
+  ["Closing & funding", "Documentation, settlement and loan boarding."],
+  ["Servicing & resolution", "Monitoring, transfers, workouts and payoff."],
+] as const;
 
 export default function Home() {
-  const [beginner] = recommendedReading([beginnerArticleId]);
-  const [foundations] = recommendedReading(lifecycle[0].articles);
-  const articles = recommendedReading(featured.map(item => item.id));
+  const fundamentals = recommendedReading(["WP04A-01", "WP04A-02"]);
+  const featured = recommendedReading(["CRE-007", "CRE-015", "platform-sizing", "platform-loan-sales"]);
+  const continuation = recommendedReading(["platform-sizing", "WP04C-01", "WP04C-04"]);
 
   return <>
-    <div className="border-b border-border bg-elevated">
-      <Container className="grid gap-8 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.65fr)_minmax(16rem,1fr)] lg:items-center lg:gap-12 lg:py-20">
-        <section aria-labelledby="home-title">
-          <h1 id="home-title" className="max-w-[19ch] font-editorial text-display font-normal text-balance">
-            Commercial Real Estate, Explained from Origination to Resolution.
-          </h1>
-          <p className="mt-5 max-w-[48ch] text-lg text-muted">Learn how to read a property’s financials, evaluate a loan request, and follow the loan after closing.</p>
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
-            <a href="#start-reading" className="inline-flex min-h-11 items-center rounded-control bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-strong">Start reading</a>
-            <Link href="/loan-lifecycle" className={`inline-flex min-h-11 items-center text-sm font-semibold ${readingLink}`}>Explore the loan lifecycle</Link>
+    <Container>
+      <section className={styles.hero} aria-labelledby="home-title">
+        <div className={styles.heroMain}>
+          <p className={styles.eyebrow}>The CRE learning library</p>
+          <h1 id="home-title">Understand a CRE loan, from request to resolution.</h1>
+          <p className={styles.heroIntro}>Clear explanations, financial calculations and worked examples across underwriting, financing, capital markets and servicing.</p>
+          <div className={styles.actions}>
+            <a className={styles.primary} href="#lifecycle">Explore the loan lifecycle <span aria-hidden="true">↗</span></a>
+            <Link className={styles.secondary} href="/library">Browse guides</Link>
           </div>
-        </section>
-        <section id="learn" tabIndex={-1} aria-labelledby="start-reading" className="max-w-md border-t-2 border-copper pt-4">
-          <h2 id="start-reading" tabIndex={-1} className="font-editorial text-3xl">Start Here</h2>
-          {foundations && <>
-            <p className="mt-3 max-w-[44ch] text-muted">Start with how commercial properties earn money, then follow the people and decisions behind a loan.</p>
-            <Link href={foundations.href} className={`mt-3 inline-block py-2 font-semibold ${readingLink}`}>{foundations.title}</Link>
-            {foundations.communityReview && <p className="text-sm text-muted">Community Review Edition</p>}
-          </>}
-          {beginner && <Link href={beginner.href} className={`mt-2 block py-2 text-sm ${readingLink}`}>Read how vacancy and losses affect income</Link>}
-        </section>
-      </Container>
-    </div>
-
-    <Section aria-labelledby="lifecycle-title">
-      <Container>
-        <h2 id="lifecycle-title" className="font-editorial text-3xl sm:text-4xl">CRE Loan Lifecycle</h2>
-        <p className="mt-3 max-w-[63ch] text-muted">Follow a loan from the initial request to servicing. The steps can vary with the loan’s purpose and the documents that govern it.</p>
-        <ol className="mt-7 grid gap-x-12 lg:grid-cols-2">
-          {lifecycle.map((stage, index) => {
-            const reading = recommendedReading(stage.articles);
-            return <li key={stage.id} className="grid grid-cols-[2ch_minmax(0,1fr)] gap-4 border-t border-border py-4">
-            <span className="pt-2 text-sm font-semibold tabular-nums text-copper-text" aria-hidden="true">{index + 1}</span>
-            <div>
-              <h3 className="font-editorial text-xl"><Link className={`inline-flex min-h-11 items-center ${readingLink}`} href={`/loan-lifecycle#${stage.id}`}>{stage.title}</Link></h3>
-              <p className="max-w-[53ch] text-muted">{stage.description}</p>
-              {reading.some(article => article.communityReview) && <p className="mt-2 text-sm font-medium text-muted">Community Review reading available</p>}
-              {reading.some(article => !article.communityReview) && <p className="mt-2 text-sm font-medium text-muted">Published reading available</p>}
-            </div>
-          </li>})}
-        </ol>
-      </Container>
-    </Section>
-
-    <Section aria-labelledby="specializations-title" className="border-y border-border bg-surface">
-      <Container>
-        <h2 id="specializations-title" className="font-editorial text-3xl sm:text-4xl">Professional Specializations</h2>
-        <ul className="mt-6 grid gap-x-9 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
-          {specializations.map(topic => <li key={topic.id} id={topic.id === "financing-markets" ? "financing" : topic.id} tabIndex={-1}>
-            <h3 className="font-editorial text-xl"><Link className={`inline-flex min-h-11 items-center ${readingLink}`} href={`/specializations#${topic.id}`}>{topic.title}</Link></h3>
-            <p className="max-w-[36ch] text-muted">{topic.description}</p>
-          </li>)}
-        </ul>
-      </Container>
-    </Section>
-
-    <HomepageUnderwriting>
-      <Section aria-labelledby="featured-title" className="border-t border-border">
-        <Container>
-          <h2 id="featured-title" className="font-editorial text-3xl sm:text-4xl">Featured Reading</h2>
-          <ul className="mt-6 grid gap-x-9 md:grid-cols-3">
-            {articles.map(article => <li key={article.id} className="border-t border-border py-5">
-              <h3 className="font-editorial text-xl"><Link href={article.href} className={readingLink}>{article.title}</Link></h3>
-              <p className="mt-3 max-w-[45ch] text-muted">{featured.find(item => item.id === article.id)?.reason}</p>
-            </li>)}
+        </div>
+        <aside id="learn" className={styles.orientation} aria-labelledby="start-reading">
+          <p className={styles.eyebrow}>New to commercial real estate?</p>
+          <h2 id="start-reading">Start with the fundamentals</h2>
+          <p>Learn what makes commercial property different, who finances it and how lenders evaluate its income.</p>
+          <ul>
+            {fundamentals.map(article => <li key={article.id}><Link className={styles.quickLink} href={article.href}>{article.title}<span aria-hidden="true">↗</span></Link></li>)}
           </ul>
-          <Link id="resources" href="/library" className={`mt-2 inline-flex min-h-11 items-center font-semibold ${readingLink}`}>Browse the Library</Link>
-        </Container>
-      </Section>
-    </HomepageUnderwriting>
+        </aside>
+      </section>
+
+      <section id="lifecycle" className={styles.section} aria-labelledby="lifecycle-title">
+        <div className={styles.heading}>
+          <div><p className={styles.eyebrow}>A connected learning path</p><h2 id="lifecycle-title">The seven-stage loan lifecycle</h2><p>Select a stage to explore the decisions and documents behind it.</p></div>
+          <a href="#guides">Featured reading <span aria-hidden="true">↗</span></a>
+        </div>
+        <div className={styles.stages}>
+          <ol role="list">
+            {lifecycle.map((stage, index) => {
+              const [title, description] = stages[index];
+              const reading = recommendedReading(stage.articles);
+              return <li key={stage.id} id={stage.id === "fundamentals" ? "property-types" : stage.id === "loan-sizing" ? "underwriting" : undefined}><Link className={styles.stage} href={`/loan-lifecycle#${stage.id}`}>
+                <span className={styles.eyebrow}>Stage {String(index + 1).padStart(2, "0")}</span><span className={styles.arrow} aria-hidden="true">↗</span>
+                <h3>{title}</h3><p>{description}</p>
+                {reading.some(article => article.communityReview) && <small>Community Review reading available</small>}
+                {reading.some(article => !article.communityReview) && <small>Published reading available</small>}
+              </Link></li>;
+            })}
+          </ol>
+          <Link id="financing" className={`${styles.stage} ${styles.pathway}`} href="/specializations#financing-markets">
+            <span className={styles.eyebrow}>Explore more</span><span className={styles.arrow} aria-hidden="true">↗</span>
+            <h3>Financing &amp; markets</h3><p>Agency execution, loan sales and CMBS.</p>
+          </Link>
+        </div>
+      </section>
+
+      <section id="guides" className={styles.section} aria-labelledby="featured-title">
+        <div className={styles.heading}>
+          <div><p className={styles.eyebrow}>Practical CRE learning</p><h2 id="featured-title">Continue your reading</h2><p>Selected guides from the published and Community Review library.</p></div>
+          <Link href="/library">Browse library <span aria-hidden="true">↗</span></Link>
+        </div>
+        <div className={styles.panels}>
+          <div className={styles.panel}>
+            <h3>Featured guides</h3><p>Follow a topic from the financial statements through the lending decision.</p>
+            <ul>{featured.map(article => <li key={article.id}><Link className={styles.guide} href={article.href}>
+              <span><strong>{article.title}</strong><small>{article.description}</small></span>
+              {article.communityReview ? <span className={styles.review}>Community Review</span> : <span aria-hidden="true">↗</span>}
+            </Link></li>)}</ul>
+            <Link id="resources" className={styles.panelLink} href="/library">View complete library <span aria-hidden="true">↗</span></Link>
+          </div>
+          <aside className={styles.panel} aria-labelledby="example-title">
+            <h3 id="example-title">Learn with the numbers</h3><p>Work through the assumptions and calculations that shape an underwriting decision.</p>
+            <a href="#underwriting-preview" className={styles.case}><small className={styles.eyebrow}>Illustrative transaction</small><strong>NOI <span aria-hidden="true">→</span> Loan sizing</strong><span>Try the multifamily model to see how cash flow affects indicated value.</span></a>
+            <ul>{continuation.map(article => <li key={article.id}><Link className={styles.quickLink} href={article.href}>{article.title}<span aria-hidden="true">↗</span></Link></li>)}</ul>
+          </aside>
+        </div>
+      </section>
+      <p className={styles.trust}><Link href="/editorial-standards">Editorial transparency.</Link> Community Review editions are pending independent practitioner approval. Each guide identifies its sources, assumptions and limitations.</p>
+    </Container>
+    <HomepageUnderwriting />
   </>;
 }

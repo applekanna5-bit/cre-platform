@@ -10,15 +10,15 @@ export function NavigationList({
   current?: { id: string; type: "page" | "location" };
 }) {
   return (
-    <ul className={horizontal ? "flex flex-wrap items-center gap-x-2 xl:gap-x-5" : "grid gap-1"}>
+    <ul className={horizontal ? "flex min-h-12 flex-wrap items-center gap-x-5 sm:gap-x-7" : "flex flex-wrap gap-x-5"}>
       {items.map((item) => (
         <li key={item.id}>
           {item.kind === "link" ? (
-            <a href={item.href} aria-current={current?.id === item.id ? current.type : undefined} className={`flex min-h-11 items-center rounded-control px-3 py-2 text-sm underline-offset-8 decoration-copper hover:underline hover:text-accent ${current?.id === item.id ? "font-semibold text-foreground underline" : "font-medium text-muted"}`}>
+            <a href={item.href} aria-current={current?.id === item.id ? current.type : undefined} className={`flex min-h-11 items-center border-b-2 border-transparent text-sm font-semibold underline-offset-4 hover:text-accent hover:underline ${current?.id === item.id ? "border-b-copper text-accent" : "text-muted"}`}>
               {item.label}
             </a>
           ) : (
-            <span className="flex min-h-11 flex-wrap items-center gap-x-3 px-3 py-2 text-sm text-muted">
+            <span className="flex min-h-11 flex-wrap items-center gap-x-3 text-sm text-muted">
               {item.label}<span className="text-xs">Coming soon</span>
             </span>
           )}

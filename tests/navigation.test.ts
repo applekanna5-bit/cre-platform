@@ -52,9 +52,9 @@ describe("WP02 navigation contract", () => {
     }
   });
 
-  it("shares the same primary links in desktop and mobile menus and preserves footer trust links", () => {
+  it("renders one shared responsive primary navigation and preserves footer trust links", () => {
     const header = markup.match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0] ?? "";
-    for (const item of primaryNavigation) expect(header.split(`href="${item.href}"`)).toHaveLength(3);
+    for (const item of primaryNavigation) expect(header.split(`href="${item.href}"`)).toHaveLength(2);
     expect(footerNavigation.flatMap(group => group.items.map(item => item.href))).toEqual([
       ...primaryNavigation.map(item => item.href), "/about", "/editorial-standards",
     ]);
@@ -73,12 +73,7 @@ describe("WP02 navigation contract", () => {
     expect(markup).toContain("Skip to main content");
   });
 
-  it("server-renders a closed native mobile disclosure without application menu roles", () => {
-    expect(markup).toMatch(/<details\s[^>]*>/);
-    const menu = markup.match(/<details\b[^>]*>(?=<summary[^>]*aria-controls="mobile-primary-navigation")/g);
-    expect(menu).toHaveLength(1);
-    expect(menu![0]).not.toMatch(/\sopen(?:=|\s|>)/);
-    expect(markup).toContain("<summary");
+  it("uses native navigation and a working GET search form", () => {
     expect(markup).not.toMatch(/role="(?:menu|menuitem|dialog)"/);
     expect(markup).toContain('role="search"');
     expect(markup).toContain('action="/search" method="get"');

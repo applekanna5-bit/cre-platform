@@ -1,34 +1,50 @@
 import { pageMetadata } from "@/seo/metadata";
-import Link from "next/link";
 import { catalog } from "@/content/.generated";
-import { readableArticles } from "@/content/publication";
+import { readableArticles, type PublicArticle } from "@/content/publication";
 import { ArticleList } from "@/components/content/article-list";
-import { Container, Eyebrow, Section } from "@/components/ui/primitives";
+import { Container } from "@/components/ui/primitives";
 import { SearchForm } from "@/components/search/search-form";
 
 export const metadata = pageMetadata("library");
 
+const categories = {
+  learn: "CRE Fundamentals",
+  underwriting: "Underwriting",
+  "property-types": "Property Types",
+  financing: "Financing, Markets and Servicing",
+  agency: "Agency Lending",
+  modeling: "Financial Modeling",
+  resources: "Resources",
+  insights: "Insights",
+} satisfies Record<PublicArticle["domain"], string>;
+
 export default function LibraryPage() {
   const articles = readableArticles(catalog);
-  const published = articles.filter(article => !article.communityReview);
-  const communityReview = articles.filter(article => article.communityReview);
-  return <Container>
-    <Section aria-labelledby="library-title" className="border-b-2 border-copper">
-      <Link href="/" className="mb-6 inline-flex min-h-11 items-center text-sm text-muted underline underline-offset-4">Home</Link>
-      <div className="grid gap-6 lg:grid-cols-[3fr_2fr] lg:gap-16">
-        <div><Eyebrow>CRE / Research & analysis</Eyebrow><h1 id="library-title" className="mt-4 font-editorial text-display">Research library</h1></div>
-        <p className="max-w-[48ch] text-lg text-muted lg:self-end">Explore practical guides to property financials and underwriting. Build the context behind the numbers and the judgment behind the decision.</p>
-      </div>
-      <SearchForm id="library-query" />
-    </Section>
-    <Section aria-labelledby="research-heading">
-      <h2 id="research-heading" className="mb-7 font-editorial text-3xl">Published research and guides</h2>
-      <ArticleList articles={published} />
-    </Section>
-    {communityReview.length > 0 && <Section aria-labelledby="community-review" className="border-t border-border">
-      <h2 id="community-review" className="font-editorial text-3xl">Community Review editions</h2>
-      <p className="mt-3 mb-7 text-muted">Independent practitioner approval is pending. Each guide includes an email link for feedback.</p>
-      <ArticleList articles={communityReview} />
-    </Section>}
+  const sections = [
+    { id: "published-research", title: "Published research and guides", articles: articles.filter(article => !article.communityReview) },
+    { id: "community-review", title: "Community Review editions", articles: articles.filter(article => article.communityReview) },
+  ];
+  return <Container className="py-7 sm:py-10">
+    <header className="rounded-panel border border-border bg-elevated p-6 sm:p-8">
+      <h1 className="font-editorial text-4xl text-accent sm:text-5xl">Research library</h1>
+      <p className="mt-3 max-w-[65ch] text-muted">Find practical guides to commercial real estate, from property cash flow and underwriting to financing, closing and servicing.</p>
+      <SearchForm id="library-query" label="Search the library" />
+    </header>
+    <nav aria-label="Library sections" className="my-3 flex flex-wrap gap-x-5">
+      {sections.map(section => <a key={section.id} className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline-offset-4 hover:underline" href={`#${section.id}`}>{section.title}</a>)}
+    </nav>
+    {sections.filter(section => section.articles.length).map(section => <section key={section.id} aria-labelledby={section.id} className="mb-8 border-t border-border pt-5">
+      <h2 id={section.id} className="font-editorial text-3xl text-accent">{section.title}</h2>
+      {section.id === "community-review" && <p className="mt-2 text-muted">Independent practitioner approval is pending. Each guide includes an email link for feedback.</p>}
+      {Object.entries(categories).map(([domain, title]) => {
+        const group = section.articles.filter(article => article.domain === domain);
+        if (!group.length) return null;
+        const id = `${section.id}-${domain}`;
+        return <div key={domain} className="mt-5">
+          <h3 id={id} className="mb-2 font-semibold text-accent">{title}</h3>
+          <ArticleList articles={group} labelId={id} nested />
+        </div>;
+      })}
+    </section>)}
   </Container>;
 }

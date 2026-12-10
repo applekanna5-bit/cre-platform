@@ -1,17 +1,17 @@
-.page { padding-block: 1.75rem 4.5rem; }
+.page { padding-block: 1.5rem 3rem; }
 .article, .breadcrumb { max-width: 48rem; margin-inline: auto; }
 .breadcrumb { margin-bottom: 1.25rem; color: var(--color-muted); font-size: .875rem; }
 .article { min-width: 0; }
 .fixture { margin-bottom: 1.75rem; border-block: 1px solid var(--color-border); border-left: 3px solid var(--color-copper); padding: .75rem 1rem; color: var(--color-copper-text); font-size: .8125rem; font-weight: 600; }
-.articleHeader { border-bottom: 1px solid var(--color-border-strong); padding-bottom: 1rem; }
-.title { max-width: 23ch; font-family: var(--font-editorial); font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.13; letter-spacing: -.035em; text-wrap: balance; }
+.articleHeader { border-bottom: 1px solid var(--color-border); padding-bottom: 1.25rem; }
+.title { max-width: 28ch; font-family: var(--font-editorial); font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.13; letter-spacing: -.035em; text-wrap: balance; }
 .deck { max-width: 60ch; margin-top: .75rem; color: var(--color-muted); font-size: 1.125rem; line-height: 1.6; }
-.reviewNotice { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin-top: .75rem; border-left: 2px solid var(--color-copper); padding-left: .75rem; color: var(--color-muted); font-size: .875rem; }
+.reviewNotice { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin-top: .75rem; border: 1px solid var(--color-border); border-left: 2px solid var(--color-copper); border-radius: var(--radius-control); background: var(--color-surface); padding: .65rem .85rem; color: var(--color-muted); font-size: .875rem; }
 .reading { min-width: 0; }
-.body { min-width: 0; font-size: 1.0625rem; line-height: 1.75; overflow-wrap: anywhere; }
+.body { min-width: 0; font-size: 1.0625rem; line-height: 1.7; overflow-wrap: anywhere; }
 .body > p { max-width: 68ch; margin-block: 1.25rem; }
 .body > p:first-child { margin-top: 1.25rem; }
-.body h2 { margin-block: 2.75rem 1rem; font-family: var(--font-editorial); font-size: clamp(1.5rem, 3vw, 1.875rem); line-height: 1.25; letter-spacing: -.02em; }
+.body h2 { margin-block: 2.25rem .85rem; font-family: var(--font-editorial); font-size: clamp(1.5rem, 3vw, 1.875rem); line-height: 1.25; letter-spacing: -.02em; }
 .body h4, .body h5, .body h6 { margin-block: 1.5rem .75rem; font-weight: 600; }
 .body > h3 { margin-block: 2rem 1rem; font-family: var(--font-editorial); font-size: 1.5rem; line-height: 1.35; }
 .body > ul, .body > ol { max-width: 68ch; margin-block: 1.25rem; padding-left: 1.5rem; }
@@ -23,11 +23,11 @@
 .body p > a, .body li > a { color: var(--color-accent); text-decoration: underline; text-underline-offset: .2em; }
 .body p > a:hover, .body li > a:hover { color: var(--color-steel); }
 .body code { font-size: .9em; }
-.body :target, .article > section :target { scroll-margin-top: 2rem; }
+.body :target, .reading > section :target { scroll-margin-top: 2rem; }
 .formula { margin-block: 2rem; padding: 1.5rem 0; border-block: 1px solid var(--color-border-strong); font-variant-numeric: tabular-nums; }
 .formula > p:first-of-type { font-size: clamp(1.125rem, 3vw, 1.5rem); color: var(--color-accent); }
 .formula dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem; padding-top: .75rem; border-top: 1px solid var(--color-border); }
-.calculation { margin-block: 2rem; padding: 1.5rem; background: var(--color-elevated); border-top: 2px solid var(--color-accent); font-variant-numeric: tabular-nums; }
+.calculation { margin-block: 2rem; padding: 1.5rem; background: var(--color-elevated); border: 1px solid var(--color-border); border-top: 2px solid var(--color-accent); border-radius: var(--radius-panel); font-variant-numeric: tabular-nums; }
 .calculation > p:nth-of-type(2) { color: var(--color-accent); font-size: 1.25rem; }
 .note { margin-block: 2rem; border-left: 2px solid var(--color-steel); padding: .25rem 0 .25rem 1.25rem; }
 .caution { border-color: var(--color-copper); }
@@ -54,17 +54,13 @@
 @media (min-width: 64rem) {
   .page { padding-block: 2rem 6rem; }
 }
-/* Share the desktop article shell with the header without widening other routes. */
-@media (min-width: 80rem) {
-  :global(body):has(.page) { --page-container-width: 82rem; }
-}
 /* Keep enlarged text in a reading column instead of squeezing it beside the rail. */
 .page { container-type: inline-size; }
-@container (min-width: 70rem) {
+@container (min-width: 65rem) {
   .breadcrumb { max-width: none; }
   .article { max-width: none; display: grid; grid-template-columns: minmax(0, 47.5rem) 16.25rem; justify-content: space-between; column-gap: clamp(2.5rem, 3.3vw, 3rem); }
   .articleHeader, .reading { grid-column: 1; }
-  .context { grid-area: 1 / 2 / span 2; border-bottom: 0; border-left: 1px solid var(--color-border); padding-left: 1.5rem; }
+  .context { grid-area: 1 / 2 / span 2; border: 1px solid var(--color-border); border-radius: var(--radius-panel); background: var(--color-elevated); padding: 0 1rem; }
 }
 
 @media (max-width: 39.999rem) {

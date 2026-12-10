@@ -35,7 +35,7 @@ describe("published underwriting availability", () => {
       expect(hrefs.every(href => articles.some(article => article.href === href))).toBe(true);
     }
     expect(lifecycle.match(/<h2\b/g)).toHaveLength(7);
-    expect(lifecycle.match(/>Planned topics<\/span>/g)).toHaveLength(7);
+    expect(lifecycle).toContain("Start with loan boarding");
     for (const stage of stages) {
       expect(lifecycle.includes(`aria-labelledby="${stage.id}-reading"`)).toBe(stage.articles.length > 0);
     }

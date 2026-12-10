@@ -1,33 +1,26 @@
 import Link from "next/link";
-import { primaryNavigation } from "@/config/navigation";
 import { Container } from "@/components/ui/primitives";
 import { PrimaryNavigation } from "@/components/navigation/primary-navigation";
-import { NavigationList } from "@/components/navigation/navigation-list";
-import { MobileNavigation } from "@/components/navigation/mobile-navigation";
-import styles from "./site-header.module.css";
 import { SearchForm } from "@/components/search/search-form";
-import { catalog } from "@/content/.generated";
-import { PreviewMobileNavigation } from "@/components/navigation/preview-mobile-navigation";
-import { MobileLearningNavigation } from "@/components/design-preview/living-ledger-cinematic/mobile-learning-navigation";
+import styles from "./site-header.module.css";
 
 export function SiteHeader() {
-  return (
-    <header className={styles.header}>
-      <Container className={styles.inner}>
-        <div className={styles.identity}>
-          <Link id="site-brand" href="/" aria-label="The CRE Ledger home" className={styles.brand}>
-            The CRE Ledger<span aria-hidden="true" className={styles.brandRule} />
-          </Link>
-          <p className={styles.descriptor}>Commercial real estate research &amp; education</p>
-        </div>
-        <SearchForm id="header-query" label="Site-wide research search" compact />
-        <nav aria-label="Primary" className={`hidden lg:block ${styles.navigation}`}>
-          <PrimaryNavigation horizontal />
-        </nav>
-        {process.env.NODE_ENV === "development"
-          ? <PreviewMobileNavigation standard={<NavigationList items={primaryNavigation} />} cinematic={<MobileLearningNavigation catalog={catalog} preview />} publicNavigation={<PrimaryNavigation />} />
-          : <MobileNavigation><PrimaryNavigation /></MobileNavigation>}
+  return <header className={styles.header}>
+    <Container className={styles.bar}>
+      <Link id="site-brand" href="/" aria-label="The CRE Ledger home" className={styles.brand}>
+        <span className={styles.mark} aria-hidden="true">C</span>
+        <span>
+          <span className={styles.name}>The CRE Ledger<span aria-hidden="true">.</span></span>
+          <span className={styles.descriptor}>Commercial real estate research &amp; education</span>
+        </span>
+      </Link>
+      <div className={styles.desktopSearch}><SearchForm id="header-query" label="Site-wide research search" compact /></div>
+      <Link href="/search" className={styles.mobileSearch}>Search</Link>
+    </Container>
+    <div className={styles.navRow}>
+      <Container>
+        <nav aria-label="Primary"><PrimaryNavigation horizontal /></nav>
       </Container>
-    </header>
-  );
+    </div>
+  </header>;
 }
