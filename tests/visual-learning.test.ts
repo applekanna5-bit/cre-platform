@@ -3,7 +3,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
 import LoanLifecyclePage from "@/app/loan-lifecycle/page";
 import { articleComponents } from "@/components/content/mdx-components";
-import { lifecycle, recommendedReading } from "@/config/learning";
+import { lifecycle, lifecycleReading, nextLifecycleGuide, recommendedReading } from "@/config/learning";
+import { resolveRelationships } from "@/content/catalog";
 import { articleHeadings, catalog, loaders } from "@/content/.generated";
 import { illustrativePaymentConstants, sizingCeilings } from "@/learning/loan-sizing-example";
 
@@ -16,10 +17,41 @@ it("links the seven-stage sequence to the original stage definitions and reading
   for (const stage of lifecycle) {
     expect(html).toContain(`id="${stage.id}" tabindex="-1"`);
     expect(html).toContain(stage.description);
-    for (const article of recommendedReading(stage.articles)) {
+    for (const article of recommendedReading([...stage.recommended, ...stage.further.articles])) {
       expect(html).toContain(`href="${article.href}"`);
     }
   }
+});
+
+it("renders the recommended and optional guides in distinct groups and links each next stage", () => {
+  const html = renderToStaticMarkup(createElement(LoanLifecyclePage));
+  const links = (markup: string) => [...markup.matchAll(/href="(\/content\/[^"]+)"/g)].map(match => match[1]);
+  for (const [index, stage] of lifecycle.entries()) {
+    const section = html.split(`aria-labelledby="${stage.id}"`)[1].split("</section>")[0];
+    const [recommended, further] = section.split("<details");
+    expect(links(recommended)).toEqual(recommendedReading(stage.recommended).map(article => article.href));
+    expect(recommended).toContain(stage.handoff);
+    expect(further).toContain("Explore further");
+    expect(links(further)).toEqual(recommendedReading(stage.further.articles).map(article => article.href));
+    const next = lifecycle[index + 1];
+    expect(recommended).toContain(next ? `href="#${next.id}"` : 'href="/library"');
+  }
+});
+
+it("follows one forward path and honors prerequisites within that path", () => {
+  expect(new Set(lifecycleReading).size).toBe(lifecycleReading.length);
+  const reading = recommendedReading(lifecycleReading);
+  expect(reading).toHaveLength(lifecycleReading.length);
+  for (const [index, guide] of reading.entries()) {
+    expect(nextLifecycleGuide(guide.id)?.id).toBe(reading[index + 1]?.id);
+    const article = catalog.articles.find(item => item.id === guide.id)!;
+    for (const relation of resolveRelationships(article, catalog)) {
+      if (relation.purpose !== "prerequisite" || relation.target.kind !== "article") continue;
+      const prerequisite = lifecycleReading.indexOf(relation.target.id);
+      if (prerequisite >= 0) expect(prerequisite, guide.id).toBeLessThan(index);
+    }
+  }
+  expect(nextLifecycleGuide("platform-assumptions")).toBeUndefined();
 });
 
 it("reproduces the article's two sizing scenarios using the separate cash flow bases", () => {

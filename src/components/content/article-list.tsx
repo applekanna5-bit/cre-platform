@@ -5,20 +5,22 @@ type CardArticle = Pick<PublicArticle, "id" | "href" | "title" | "description" |
   & Partial<Pick<PublicArticle, "publishedDate" | "needsReview">>;
 
 /** Discovery consumes only public articles or results from the public search index. */
-export function ArticleList({ articles, labelId, nested = false, ordered = false, firstLabel }: {
+export function ArticleList({ articles, labelId, nested = false, ordered = false, numbered = false, firstLabel }: {
   articles: readonly CardArticle[];
   labelId?: string;
   nested?: boolean;
   ordered?: boolean;
+  numbered?: boolean;
   firstLabel?: string;
 }) {
   if (!articles.length) return <p className="py-4 text-muted">Published research will appear here when available.</p>;
 
   const List = ordered ? "ol" : "ul";
   const Heading = nested ? "h4" : "h3";
-  return <List aria-labelledby={labelId} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+  return <List role={numbered ? "list" : undefined} aria-labelledby={labelId} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
     {articles.map((article, index) => <li key={article.id} className="flex min-w-0 flex-col rounded-panel border border-border bg-elevated p-4 hover:border-steel focus-within:border-steel sm:p-5">
       {firstLabel && index === 0 && <p className="mb-2 text-xs font-semibold text-copper-text">{firstLabel}</p>}
+      {numbered && <p className="mb-1 text-xs font-semibold text-copper-text"><span className="sr-only">Reading step </span>{index + 1}</p>}
       <Heading className="text-base leading-snug font-semibold text-accent">
         <Link href={article.href} className="inline-flex min-h-11 items-center gap-2 rounded-sm underline decoration-border-strong underline-offset-4 hover:decoration-current">
           <span>{article.title}</span><span aria-hidden="true" className="shrink-0 text-sm text-muted">↗</span>

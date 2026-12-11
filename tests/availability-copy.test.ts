@@ -37,10 +37,10 @@ describe("published underwriting availability", () => {
     expect(lifecycle.match(/<h2\b/g)).toHaveLength(7);
     expect(lifecycle.match(/>Start here<\/p>/g)).toHaveLength(7);
 
-    for (const html of [lifecycle, specializations]) {
+    for (const html of [specializations, lifecycle]) {
       const servicing = html.split('aria-labelledby="servicing"')[1];
       const links = [...servicing.matchAll(/href="(\/content\/[^"]+)"/g)].map(match => match[1]);
-      expect(links.map(link => link.split("/").at(-1))).toEqual([
+      const expected = [
         "loan-boarding-and-transition-to-servicing",
         "commercial-mortgage-servicing-roles",
         "commercial-mortgage-servicing-operations",
@@ -49,7 +49,10 @@ describe("published underwriting availability", () => {
         "commercial-mortgage-loan-closing-and-funding",
         "whole-loan-sales-and-securitization",
         "cmbs-pooling-tranches-and-reporting",
-      ]);
+      ];
+      expect(links.map(link => link.split("/").at(-1))).toEqual(html === specializations
+        ? expected
+        : [expected[1], expected[2], expected[4], expected[3], ...expected.slice(5)]);
     }
     expect(specializations).toContain("Related underwriting");
     expect(specializations).toContain("Financing practice and capital markets");

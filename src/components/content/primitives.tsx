@@ -91,7 +91,7 @@ export function Sources({ sources }: { sources: readonly ContentSource[] }) {
     </li>)}</ol>
   </section>;
 }
-const purposeLabels = { prerequisite: "Background reading", "deep-dive": "Read next", application: "Application", tool: "Tool" } as const;
+const purposeLabels = { prerequisite: "Background reading", "deep-dive": "Explore further", application: "Application", tool: "Tool" } as const;
 export function RelationshipNavigation({ relationships }: { relationships: readonly ResolvedRelationship[] }) {
   if (!relationships.length) return null;
   return <nav aria-labelledby="article-relationships" className="mt-8 border-t border-border pt-5">

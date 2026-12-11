@@ -5,7 +5,7 @@ import { isCommunityReview, isEditorialPreview, isPubliclyReadable, resolveRelat
 import { Container } from "@/components/ui/primitives";
 import { RelationshipNavigation, Sources } from "./primitives";
 import { ArticleContext } from "./article-context";
-import { lifecycle } from "@/config/learning";
+import { lifecycle, nextLifecycleGuide } from "@/config/learning";
 import styles from "./article.module.css";
 
 const domainNames = { learn: "Learn / CRE Fundamentals", underwriting: "Underwriting", "property-types": "Property Types", financing: "Financing", agency: "Agency Lending", modeling: "Financial Modeling", resources: "Resources", insights: "Insights" };
@@ -13,10 +13,13 @@ const difficultyNames = { foundational: "Foundation", intermediate: "Practitione
 export function ArticleTemplate({ article, catalog, headings = [], embeddedCases = [], fixtures = false, editorialPreview = false, breadcrumbs, children }: { article: ArticleMetadata; catalog: ContentCatalog; headings?: readonly ArticleHeading[]; embeddedCases?: readonly string[]; fixtures?: boolean; editorialPreview?: boolean; breadcrumbs?: readonly { name: string; path: string }[]; children?: ReactNode }) {
   const publicArticle = isPubliclyReadable(article);
   const communityReview = isCommunityReview(article);
-  const stage = publicArticle ? lifecycle.find(topic => topic.articles.some(id => id === article.id)) : undefined;
+  const stage = publicArticle
+    ? lifecycle.find(topic => topic.recommended.some(id => id === article.id)) ?? lifecycle.find(topic => topic.articles.some(id => id === article.id))
+    : undefined;
+  const nextGuide = publicArticle ? nextLifecycleGuide(article.id) : undefined;
   const relationships = resolveRelationships(article, catalog, !publicArticle && fixtures, !publicArticle && editorialPreview)
     .map(relation => relation.target.kind === "case-study" && embeddedCases.includes(relation.target.id) ? { ...relation, href: `#case-${relation.target.id}` } : relation)
-    .filter(relation => !publicArticle || relation.href);
+    .filter(relation => (!publicArticle || relation.href) && (!nextGuide || relation.href !== nextGuide.href));
   const outline = [
     ...headings,
     ...(article.sources.length ? [{ id: "article-sources", label: "Sources and provenance", depth: 2 }] : []),
@@ -51,6 +54,10 @@ export function ArticleTemplate({ article, catalog, headings = [], embeddedCases
         <ArticleContext headings={outline} />
         <div className={styles.reading}>
           <div className={styles.body}>{children}</div>
+          {nextGuide && <nav aria-labelledby="article-next-guide" className="mt-8 border-t border-border pt-4">
+            <h2 id="article-next-guide" className="font-editorial text-2xl">Next in the recommended sequence</h2>
+            <Link href={nextGuide.href} className="inline-flex min-h-11 items-center py-2 font-semibold text-accent underline underline-offset-4">{nextGuide.title}</Link>
+          </nav>}
           <Sources sources={article.sources} />
           <RelationshipNavigation relationships={relationships} />
           <p className={styles.articleReturn}>
