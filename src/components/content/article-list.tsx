@@ -20,7 +20,7 @@ export function ArticleList({ articles, labelId, nested = false, ordered = false
     {articles.map((article, index) => <li key={article.id} className="flex min-w-0 flex-col rounded-panel border border-border bg-elevated p-4 hover:border-steel focus-within:border-steel sm:p-5">
       {firstLabel && index === 0 && <p className="mb-2 text-xs font-semibold text-copper-text">{firstLabel}</p>}
       <Heading className="text-base leading-snug font-semibold text-accent">
-        <Link href={article.href} className="inline-flex min-h-8 items-start gap-2 rounded-sm underline-offset-4 hover:underline">
+        <Link href={article.href} className="inline-flex min-h-11 items-center gap-2 rounded-sm underline decoration-border-strong underline-offset-4 hover:decoration-current">
           <span>{article.title}</span><span aria-hidden="true" className="shrink-0 text-sm text-muted">↗</span>
         </Link>
       </Heading>

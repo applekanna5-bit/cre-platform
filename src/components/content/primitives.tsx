@@ -50,10 +50,10 @@ export function FinancialTable({ data }: { data: FinancialTableData }) {
   return <div className={styles.financialTable}>
     <p id={`table-help-${data.id}`} className="mb-2 text-xs text-muted">On narrow screens, swipe to see more columns or focus the table and use the arrow keys.</p>
     <div role="region" aria-labelledby={`table-${data.id}`} aria-describedby={`table-help-${data.id}`} tabIndex={0} className="max-w-full overflow-x-auto rounded-panel border border-border bg-elevated">
-      <table className="w-full border-collapse text-sm">
+      <table className="w-full border-collapse text-sm leading-relaxed">
         <caption id={`table-${data.id}`} className="px-4 py-4 text-left font-semibold">{data.caption}</caption>
         <thead className="bg-accent text-on-accent"><tr>{data.columns.map(col => <th key={col.key} scope="col" className={`px-4 py-3 font-semibold ${col.numeric ? "text-right" : "text-left"}`}>{col.label}</th>)}</tr></thead>
-        <tbody>{data.rows.map((row, index) => <tr key={`${row.label}-${index}`} data-total={row.total || undefined} className={row.total ? "border-t-2 border-accent bg-surface font-semibold" : "border-t border-border"}>
+        <tbody>{data.rows.map((row, index) => <tr key={`${row.label}-${index}`} data-total={row.total || undefined} className={row.total ? "border-t-2 border-accent bg-surface font-semibold" : "border-t border-border even:bg-surface"}>
           <th scope="row" className="px-4 py-3 text-left font-medium">{row.label}</th>
           {row.values.map((value, i) => <td key={data.columns[i + 1].key} className={`px-4 py-3 ${data.columns[i + 1].numeric ? "text-right whitespace-nowrap tabular-nums" : "text-left"}`}>{value}</td>)}
         </tr>)}</tbody>
@@ -75,8 +75,8 @@ export function Sources({ sources }: { sources: readonly ContentSource[] }) {
   if (!sources.length) return null;
   return <section aria-labelledby="article-sources" className="mt-9 rounded-panel border border-border bg-elevated p-4 sm:p-6">
     <h2 id="article-sources" tabIndex={-1} className="font-editorial text-2xl">Sources and provenance</h2>
-    <ol className="mt-4 divide-y divide-border">{sources.map(source => <li key={source.id} id={`source-${source.id}`} tabIndex={-1} className="scroll-mt-8 py-3 text-sm first:pt-0 last:pb-0">
-      <p className="font-semibold">{source.title}</p>
+    <ol className="mt-4 divide-y divide-border">{sources.map((source, index) => <li key={source.id} id={`source-${source.id}`} tabIndex={-1} className="scroll-mt-8 py-3 text-sm first:pt-0 last:pb-0">
+      <p className="flex items-baseline gap-2 font-semibold"><span className="shrink-0 text-xs tabular-nums text-copper-text">[{index + 1}]</span><span>{source.title}</span></p>
       <p className="mt-1 text-muted">{source.publisher} · {source.type.replaceAll("-", " ")} · {source.authority}</p>
       {source.synthetic && <p className="mt-2 font-semibold text-copper-text">Synthetic development source — no external authority</p>}
       <dl className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">{([
@@ -91,9 +91,9 @@ export function Sources({ sources }: { sources: readonly ContentSource[] }) {
 const purposeLabels = { prerequisite: "Background reading", "deep-dive": "Read next", application: "Application", tool: "Tool" } as const;
 export function RelationshipNavigation({ relationships }: { relationships: readonly ResolvedRelationship[] }) {
   if (!relationships.length) return null;
-  return <nav aria-labelledby="article-relationships" className="mt-6 rounded-panel border border-border bg-elevated p-4 sm:p-6">
+  return <nav aria-labelledby="article-relationships" className="mt-8 border-t border-border pt-5">
     <h2 id="article-relationships" tabIndex={-1} className="font-editorial text-2xl">Related reading</h2>
-    <ul className="mt-4 divide-y divide-border">{relationships.map(relation => <li key={`${relation.purpose}:${relation.target.kind}:${relation.target.id}`} className="py-3">
+    <ul className="mt-4 divide-y divide-border">{relationships.map(relation => <li key={`${relation.purpose}:${relation.target.kind}:${relation.target.id}`} className="py-2">
       <p className="text-xs font-semibold uppercase tracking-wider text-steel">{purposeLabels[relation.purpose]}</p>
       {relation.href ? <a href={relation.href} className="inline-block min-h-11 py-2 font-semibold text-accent underline underline-offset-4 hover:text-steel">{relation.label}</a> : <p className="mt-2 text-sm">{relation.label} <span className="text-muted">— Not available</span></p>}
     </li>)}</ul>

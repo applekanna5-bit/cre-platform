@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/primitives";
 import { recommendedReading, specializations } from "@/config/learning";
 import type { PublicArticle } from "@/content/publication";
 import { ArticleList } from "./article-list";
+import { LearningFigure, LearningFlow } from "./learning-visuals";
 
 const servicingPath = specializations.find(topic => topic.id === "servicing");
 
@@ -29,11 +30,20 @@ export function LearningTopics({ title, description, topics, sequential = false 
       <h1 className="font-editorial text-4xl sm:text-5xl">{title}</h1>
       <p className="mt-3 max-w-[66ch] text-analytical-muted">{description}</p>
     </header>
-    <nav aria-label={title} className="my-3">
+    {sequential ? <nav aria-label={title}>
+      <LearningFigure id="lifecycle-sequence" title="The seven-stage journey">
+        <LearningFlow className="sm:grid-cols-2 lg:grid-cols-4">
+          {topics.map((topic, index) => <li key={topic.id}>
+            <span className="block text-xs font-semibold uppercase text-copper-text">Stage {index + 1}</span>
+            <a href={`#${topic.id}`} className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">{topic.title}</a>
+          </li>)}
+        </LearningFlow>
+      </LearningFigure>
+    </nav> : <nav aria-label={title} className="my-3">
       <ul className="flex flex-wrap gap-x-5">
-        {topics.map((topic, index) => <li key={topic.id}><a className="inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-accent underline-offset-4 hover:underline" href={`#${topic.id}`}>{sequential && <span className="mr-2 text-copper-text">{String(index + 1).padStart(2, "0")}</span>}{topic.title}</a></li>)}
+        {topics.map(topic => <li key={topic.id}><a className="inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-accent underline-offset-4 hover:underline" href={`#${topic.id}`}>{topic.title}</a></li>)}
       </ul>
-    </nav>
+    </nav>}
     <div className="grid gap-5">
       {topics.map((topic, index) => {
         const servicing = topic.id === "servicing";

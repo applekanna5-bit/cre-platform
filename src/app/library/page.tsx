@@ -41,6 +41,7 @@ export default async function LibraryPage({ searchParams }: {
       </div>
       <SearchForm id="library-query" label="Search the full library" />
     </header>
+    <p className="mt-4 text-sm text-muted"><strong className="text-accent">Start here</strong> <Link href="/loan-lifecycle" className="ml-2 inline-flex min-h-11 items-center text-accent underline underline-offset-4">Follow the seven-stage loan lifecycle</Link></p>
     <nav aria-label="Library categories" className="my-4">
       <ul className="flex flex-wrap gap-2">
         {categories.map(item => <li key={item.id}>
