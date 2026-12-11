@@ -11,7 +11,7 @@ describe("Design V1 homepage", () => {
   it("renders the approved sections in order", () => {
     const titles = [
       "Understand a CRE loan, from request to resolution.",
-      "Start with the fundamentals", "The seven-stage loan lifecycle", "Continue your reading",
+      "Start with the fundamentals", "The seven-stage loan lifecycle", "Optional reading and practice",
       "Multifamily Underwriting Preview", "Complete Multifamily Underwriting Model",
     ];
     expect(html.match(/<h1\b/g)).toHaveLength(1);
@@ -32,21 +32,17 @@ describe("Design V1 homepage", () => {
     expect(html).not.toContain("1.43Ã—");
   });
 
-  it("distinguishes Community Review reading and established reading by stage", () => {
-    const rows = [...html.matchAll(/<li\b[^>]*>[\s\S]*?<\/li>/g)];
-    const review = rows.filter(([row]) => row.includes("Community Review reading available"));
-    expect(review).toHaveLength(7);
-    expect(review[0][0]).toContain("CRE fundamentals");
-    expect(review[1][0]).toContain("Origination &amp; screening");
-    expect(review[2][0]).toContain("Financial analysis");
-    expect(review[3][0]).toContain("Underwriting &amp; sizing");
-    expect(review[4][0]).toContain("Credit review");
-    expect(review[5][0]).toContain("Closing &amp; funding");
-    expect(review[6][0]).toContain("Servicing &amp; resolution");
-    const published = rows.filter(([row]) => row.includes("Published reading available"));
-    expect(published).toHaveLength(2);
-    expect(published[0][0]).toContain("Financial analysis");
-    expect(published[1][0]).toContain("Underwriting &amp; sizing");
+  it("keeps the seven stage links in order and presents specializations separately", () => {
+    const stageList = html.match(/<ol role="list">([\s\S]*?)<\/ol>/)?.[1] ?? "";
+    expect([...stageList.matchAll(/href="\/loan-lifecycle#([^"]+)"/g)].map(match => match[1])).toEqual([
+      "fundamentals", "origination", "financial-analysis", "loan-sizing", "credit-review", "closing", "servicing",
+    ]);
+    expect(html).not.toMatch(/(?:Published|Community Review) reading available/);
+    expect(html).toContain('href="/specializations#financing-markets"');
+    expect(html).toContain("Optional specialization");
+    expect(html).toContain("Optional featured reading");
+    expect(html).toContain("Research Library");
+    expect(html).toContain("This optional example lets you practice financial analysis.");
   });
 
   it("links featured articles only through their public canonical paths", () => {
@@ -56,7 +52,7 @@ describe("Design V1 homepage", () => {
     expect(links[0]).toBe("/content/learn/what-is-commercial-real-estate");
     expect(links.slice(1).every(link => allowed.has(link))).toBe(true);
     expect(html).toContain('href="/library"');
-    expect(html).toMatch(/href="\/loan-lifecycle#fundamentals-reading"[^>]*>Start the learning path/);
+    expect(html.match(/href="\/loan-lifecycle#fundamentals-reading"[^>]*>Start the learning path/g)).toHaveLength(1);
     expect(html).toContain("Guide 1 · What Is Commercial Real Estate?");
     expect(html).toContain("Guide 2 · Understanding the CRE Lending Ecosystem");
     expect(html).toContain('href="#underwriting-preview"');

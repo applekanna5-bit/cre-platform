@@ -19,7 +19,7 @@ export function HomepageUnderwriting({ children }: { children?: ReactNode }) {
       <Container id="tools" tabIndex={-1} aria-labelledby="underwriting-preview-title" className="grid gap-6 sm:grid-cols-2">
         <div>
           <h2 id="underwriting-preview-title" className="font-editorial text-3xl">Multifamily Underwriting Preview</h2>
-          <p className="mt-2 text-muted">Monthly rent drives projected rental income for this fictional 100-unit property. The model deducts vacancy and operating expenses to estimate net operating income (NOI), then divides NOI by the assumed capitalization rate to estimate value. You can change those assumptions in the complete model.</p>
+          <p className="mt-2 text-muted">This optional example lets you practice financial analysis. Monthly rent drives projected rental income for this fictional 100-unit property. The model deducts vacancy and operating expenses to estimate net operating income (NOI), then divides NOI by the assumed capitalization rate to estimate value. You can change those assumptions in the complete model.</p>
           <div className="mt-4 flex flex-wrap items-end gap-4">
             <div>
               <label className="block font-semibold" htmlFor="preview-rent">Monthly rent per unit (USD)</label>

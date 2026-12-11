@@ -48,23 +48,20 @@ export default function Home() {
       <section id="lifecycle" className={styles.section} aria-labelledby="lifecycle-title">
         <div className={styles.heading}>
           <div><p className={styles.eyebrow}>A connected learning path</p><h2 id="lifecycle-title">The seven-stage loan lifecycle</h2><p>Select a stage to explore the decisions and documents behind it.</p></div>
-          <a href="#guides">Featured reading <span aria-hidden="true">↗</span></a>
+          <a href="#guides">Optional featured reading <span aria-hidden="true">↗</span></a>
         </div>
         <div className={styles.stages}>
           <ol role="list">
             {lifecycle.map((stage, index) => {
               const [title, description] = stages[index];
-              const reading = recommendedReading(stage.articles);
               return <li key={stage.id} id={stage.id === "fundamentals" ? "property-types" : stage.id === "loan-sizing" ? "underwriting" : undefined}><Link className={styles.stage} href={`/loan-lifecycle#${stage.id}`}>
                 <span className={styles.eyebrow}>Stage {String(index + 1).padStart(2, "0")}</span><span className={styles.arrow} aria-hidden="true">↗</span>
                 <h3>{title}</h3><p>{description}</p>
-                {reading.some(article => article.communityReview) && <small>Community Review reading available</small>}
-                {reading.some(article => !article.communityReview) && <small>Published reading available</small>}
               </Link></li>;
             })}
           </ol>
           <Link id="financing" className={`${styles.stage} ${styles.pathway}`} href="/specializations#financing-markets">
-            <span className={styles.eyebrow}>Explore more</span><span className={styles.arrow} aria-hidden="true">↗</span>
+            <span className={styles.eyebrow}>Optional specialization</span><span className={styles.arrow} aria-hidden="true">↗</span>
             <h3>Financing &amp; markets</h3><p>Agency execution, loan sales and CMBS.</p>
           </Link>
         </div>
@@ -72,8 +69,8 @@ export default function Home() {
 
       <section id="guides" className={styles.section} aria-labelledby="featured-title">
         <div className={styles.heading}>
-          <div><p className={styles.eyebrow}>Practical CRE learning</p><h2 id="featured-title">Continue your reading</h2><p>Selected guides from the published and Community Review library.</p></div>
-          <Link href="/library">Browse library <span aria-hidden="true">↗</span></Link>
+          <div><p className={styles.eyebrow}>Beyond the guided sequence</p><h2 id="featured-title">Optional reading and practice</h2><p>Choose a featured guide, look up a topic in the Research Library, or try a practical example.</p></div>
+          <Link href="/library">Research Library <span aria-hidden="true">↗</span></Link>
         </div>
         <div className={styles.panels}>
           <div className={styles.panel}>
@@ -85,7 +82,7 @@ export default function Home() {
             <Link id="resources" className={styles.panelLink} href="/library">View complete library <span aria-hidden="true">↗</span></Link>
           </div>
           <aside className={styles.panel} aria-labelledby="example-title">
-            <h3 id="example-title">Learn with the numbers</h3><p>Work through the assumptions and calculations that shape an underwriting decision.</p>
+            <h3 id="example-title">Optional financial analysis practice</h3><p>Ready to explore the numbers? Try changing the assumptions in a fictional multifamily property.</p>
             <a href="#underwriting-preview" className={styles.case}><small className={styles.eyebrow}>Illustrative transaction</small><strong>NOI <span aria-hidden="true">→</span> Loan sizing</strong><span>Try the multifamily model to see how cash flow affects indicated value.</span></a>
             <ul>{continuation.map(article => <li key={article.id}><Link className={styles.quickLink} href={article.href}>{article.title}<span aria-hidden="true">↗</span></Link></li>)}</ul>
           </aside>
