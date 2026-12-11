@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/primitives";
-import { recommendedReading, specializations, type LifecycleStage } from "@/config/learning";
+import { lifecycleReadingAnchor, recommendedReading, specializations, type LifecycleStage } from "@/config/learning";
 import type { PublicArticle } from "@/content/publication";
 import { ArticleList } from "./article-list";
 import { LearningFigure, LearningFlow } from "./learning-visuals";
@@ -25,9 +25,10 @@ type Topics = { title: string; description: string } & (
 );
 
 function StageReading({ stage, next }: { stage: LifecycleStage; next?: Topic }) {
+  const readingAnchor = lifecycleReadingAnchor(stage.id);
   return <>
-    <h3 id={`${stage.id}-reading`} className="mb-2 mt-4 text-base font-semibold text-accent">Recommended reading</h3>
-    <ArticleList articles={recommendedReading(stage.recommended)} labelId={`${stage.id}-reading`} nested ordered numbered firstLabel="Start here" />
+    <h3 id={readingAnchor} tabIndex={-1} className="mb-2 mt-4 text-base font-semibold text-accent">Recommended reading</h3>
+    <ArticleList articles={recommendedReading(stage.recommended)} labelId={readingAnchor} nested ordered numbered firstLabel="Start here" />
     <p className="mt-4 max-w-[68ch] text-muted">{stage.handoff}</p>
     {next ? <a href={`#${next.id}`} className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">Next stage: {next.title}</a>
       : <Link href="/library" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">Browse the research Library</Link>}

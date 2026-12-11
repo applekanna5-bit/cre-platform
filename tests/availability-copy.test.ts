@@ -35,7 +35,7 @@ describe("published underwriting availability", () => {
       expect(hrefs.every(href => articles.some(article => article.href === href))).toBe(true);
     }
     expect(lifecycle.match(/<h2\b/g)).toHaveLength(7);
-    expect(lifecycle.match(/>Start here<\/p>/g)).toHaveLength(7);
+    expect(lifecycle.match(/1 · Start here<\/p>/g)).toHaveLength(7);
 
     for (const html of [specializations, lifecycle]) {
       const servicing = html.split('aria-labelledby="servicing"')[1];

@@ -19,8 +19,8 @@ export function ArticleList({ articles, labelId, nested = false, ordered = false
   const Heading = nested ? "h4" : "h3";
   return <List role={numbered ? "list" : undefined} aria-labelledby={labelId} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
     {articles.map((article, index) => <li key={article.id} className="flex min-w-0 flex-col rounded-panel border border-border bg-elevated p-4 hover:border-steel focus-within:border-steel sm:p-5">
-      {firstLabel && index === 0 && <p className="mb-2 text-xs font-semibold text-copper-text">{firstLabel}</p>}
-      {numbered && <p className="mb-1 text-xs font-semibold text-copper-text"><span className="sr-only">Reading step </span>{index + 1}</p>}
+      {numbered ? <p className="mb-1 text-xs font-semibold text-copper-text"><span className="sr-only">Reading step </span>{index + 1}{index === 0 && firstLabel && ` · ${firstLabel}`}</p>
+        : index === 0 && firstLabel && <p className="mb-2 text-xs font-semibold text-copper-text">{firstLabel}</p>}
       <Heading className="text-base leading-snug font-semibold text-accent">
         <Link href={article.href} className="inline-flex min-h-11 items-center gap-2 rounded-sm underline decoration-border-strong underline-offset-4 hover:decoration-current">
           <span>{article.title}</span><span aria-hidden="true" className="shrink-0 text-sm text-muted">↗</span>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { pageMetadata } from "@/seo/metadata";
 import { Container } from "@/components/ui/primitives";
-import { lifecycle, recommendedReading } from "@/config/learning";
+import { lifecycle, lifecycleReadingAnchor, recommendedReading } from "@/config/learning";
 import { HomepageUnderwriting } from "@/components/home/homepage-underwriting";
 import styles from "./homepage.module.css";
 
@@ -18,7 +18,8 @@ const stages = [
 ] as const;
 
 export default function Home() {
-  const fundamentals = recommendedReading(["WP04A-01", "WP04A-02"]);
+  const firstStage = lifecycle[0];
+  const fundamentals = recommendedReading(firstStage.recommended.slice(0, 2));
   const featured = recommendedReading(["CRE-007", "CRE-015", "platform-sizing", "platform-loan-sales"]);
   const continuation = recommendedReading(["platform-sizing", "WP04C-01", "WP04C-04"]);
 
@@ -30,7 +31,7 @@ export default function Home() {
           <h1 id="home-title">Understand a CRE loan, from request to resolution.</h1>
           <p className={styles.heroIntro}>Clear explanations, financial calculations and worked examples across underwriting, financing, capital markets and servicing.</p>
           <div className={styles.actions}>
-            <a className={styles.primary} href="#lifecycle">Explore the loan lifecycle <span aria-hidden="true">↗</span></a>
+            <a className={styles.primary} href={`/loan-lifecycle#${lifecycleReadingAnchor(firstStage.id)}`}>Start the learning path <span aria-hidden="true">↗</span></a>
             <Link className={styles.secondary} href="/library">Browse guides</Link>
           </div>
         </div>
@@ -39,7 +40,7 @@ export default function Home() {
           <h2 id="start-reading">Start with the fundamentals</h2>
           <p>Learn what makes commercial property different, who finances it and how lenders evaluate its income.</p>
           <ul>
-            {fundamentals.map(article => <li key={article.id}><Link className={styles.quickLink} href={article.href}>{article.title}<span aria-hidden="true">↗</span></Link></li>)}
+            {fundamentals.map((article, index) => <li key={article.id}><Link className={styles.quickLink} href={article.href}>Guide {index + 1} · {article.title}<span aria-hidden="true">↗</span></Link></li>)}
           </ul>
         </aside>
       </section>

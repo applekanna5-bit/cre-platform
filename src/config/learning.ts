@@ -89,6 +89,18 @@ export const lifecycle = [
 
 export const lifecycleReading = lifecycle.flatMap(stage => stage.recommended);
 
+export function lifecycleGuidePosition(articleId: string) {
+  const stageIndex = lifecycle.findIndex(stage => stage.recommended.some(id => id === articleId));
+  if (stageIndex < 0) return undefined;
+  const stage = lifecycle[stageIndex];
+  const guideIndex = stage.recommended.findIndex(id => id === articleId);
+  return { stage, stageNumber: stageIndex + 1, guideNumber: guideIndex + 1, guideCount: stage.recommended.length };
+}
+
+export function lifecycleReadingAnchor(stageId: string) {
+  return `${stageId}-reading`;
+}
+
 export function nextLifecycleGuide(articleId: string) {
   const index = lifecycleReading.indexOf(articleId);
   const nextId = lifecycleReading[index + 1];

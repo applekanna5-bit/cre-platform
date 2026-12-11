@@ -56,7 +56,9 @@ describe("Design V1 homepage", () => {
     expect(links[0]).toBe("/content/learn/what-is-commercial-real-estate");
     expect(links.slice(1).every(link => allowed.has(link))).toBe(true);
     expect(html).toContain('href="/library"');
-    expect(html).toContain('href="#lifecycle"');
+    expect(html).toMatch(/href="\/loan-lifecycle#fundamentals-reading"[^>]*>Start the learning path/);
+    expect(html).toContain("Guide 1 · What Is Commercial Real Estate?");
+    expect(html).toContain("Guide 2 · Understanding the CRE Lending Ecosystem");
     expect(html).toContain('href="#underwriting-preview"');
     expect(html).toContain('href="#property-lab"');
   });
