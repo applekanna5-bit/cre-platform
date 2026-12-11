@@ -44,6 +44,7 @@
 .context summary, .editorialDetails summary { min-height: 2.75rem; padding-block: .625rem; cursor: pointer; color: var(--color-accent); }
 .context summary { font-weight: 600; }
 .context nav { padding-bottom: .75rem; }
+.sourceDetails summary { width: fit-content; min-height: 2.75rem; padding-block: .65rem; cursor: pointer; color: var(--color-accent); }
 .editorialDetails { font-size: .875rem; }
 .articleReturn { margin-top: 2rem; border-top: 1px solid var(--color-border); padding-top: .75rem; display: flex; flex-wrap: wrap; gap: 0 1.5rem; font-size: .875rem; }
 .articleReturn a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: underline; text-underline-offset: .2em; color: var(--color-accent); }
@@ -60,7 +61,18 @@
   .breadcrumb { max-width: none; }
   .article { max-width: none; display: grid; grid-template-columns: minmax(0, 47.5rem) 16.25rem; justify-content: center; column-gap: clamp(2rem, 3.2vw, 3rem); }
   .articleHeader, .reading { grid-column: 1; }
-  .context { grid-area: 1 / 2 / span 2; border: 1px solid var(--color-border); border-radius: var(--radius-panel); background: var(--color-elevated); padding: 0 1rem; margin-top: .25rem; }
+  .context {
+    --outline-wide: 1;
+    grid-area: 1 / 2 / span 2;
+    position: sticky;
+    inset-block-start: 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-panel);
+    background: var(--color-elevated);
+    padding: 0 1rem;
+  }
+  .context nav { max-height: min(50dvh, 25rem); overflow-y: auto; padding-inline: .25rem; }
+  .outline a { min-height: 2.25rem; }
 }
 
 @media (max-width: 39.999rem) {

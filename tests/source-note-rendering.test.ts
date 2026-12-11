@@ -45,6 +45,21 @@ describe("SourceNote optional explanation rendering", () => {
     expect(html.match(/href="#source-occ-cre-lending-2022"/g)).toHaveLength(2);
     expect(html).toContain(source.publisher);
   });
+  it("keeps the primary citation visible and the full provenance in native details", () => {
+    const html = renderToStaticMarkup(createElement(Sources, { sources: [source] }));
+    const [citation, provenance] = html.split("<details");
+    expect(citation).toContain(`id="source-${source.id}"`);
+    expect(citation).toContain("[1]");
+    expect(citation).toContain(source.publisher);
+    expect(citation).toContain(`href="${source.url}"`);
+    expect(provenance).toContain('aria-label="Source 1 provenance details"');
+    expect(provenance).toContain(source.authority);
+    for (const date of [source.publicationDate, source.updatedDate, source.effectiveDate, source.accessedDate, source.reviewedDate]) {
+      if (date) expect(provenance).toContain(`dateTime="${date}"`);
+    }
+    if (source.notes) expect(provenance).toContain(source.notes);
+    if (source.updateSensitivity) expect(provenance).toContain(source.updateSensitivity);
+  });
   it("still rejects an undeclared source at the rendering boundary", () => {
     expect(() => renderToStaticMarkup(createElement(Binding, { sourceId: "undeclared-source" }, paragraph("Not accepted.")))).toThrow(/undeclared source/);
   });

@@ -4,6 +4,7 @@ import { recommendedReading, specializations } from "@/config/learning";
 import type { PublicArticle } from "@/content/publication";
 import { ArticleList } from "./article-list";
 import { LearningFigure, LearningFlow } from "./learning-visuals";
+import styles from "./learning-visuals.module.css";
 
 const servicingPath = specializations.find(topic => topic.id === "servicing");
 
@@ -32,10 +33,9 @@ export function LearningTopics({ title, description, topics, sequential = false 
     </header>
     {sequential ? <nav aria-label={title}>
       <LearningFigure id="lifecycle-sequence" title="The seven-stage journey">
-        <LearningFlow className="sm:grid-cols-2 lg:grid-cols-4">
+        <LearningFlow className={styles.lifecycle}>
           {topics.map((topic, index) => <li key={topic.id}>
-            <span className="block text-xs font-semibold uppercase text-copper-text">Stage {index + 1}</span>
-            <a href={`#${topic.id}`} className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">{topic.title}</a>
+            <a href={`#${topic.id}`} className={styles.stageLink}><span className={styles.stageNumber}><span className="sr-only">Stage </span>{index + 1}</span><span>{topic.title}</span></a>
           </li>)}
         </LearningFlow>
       </LearningFigure>
@@ -51,7 +51,7 @@ export function LearningTopics({ title, description, topics, sequential = false 
         const groups = readingGroups(topic.id, articles, sequential);
         return <section key={topic.id} aria-labelledby={topic.id} className="border-t border-border pt-4">
           {sequential && <p className="text-xs font-semibold uppercase text-copper-text">Stage {String(index + 1).padStart(2, "0")}</p>}
-          <h2 id={topic.id} tabIndex={-1} className="font-editorial text-3xl text-accent focus-visible:outline-offset-1 focus-visible:outline-1">{topic.title}</h2>
+          <h2 id={topic.id} tabIndex={-1} className="font-editorial text-3xl text-accent target:underline target:decoration-copper target:underline-offset-4 focus-visible:outline-offset-1 focus-visible:outline-1">{topic.title}</h2>
           <p className="mt-1 max-w-[68ch] text-muted">{topic.description}</p>
           {groups.filter(group => group.articles.length).map((group, groupIndex) => {
             const id = `${topic.id}-reading${groupIndex ? "-related" : ""}`;

@@ -76,15 +76,18 @@ export function Sources({ sources }: { sources: readonly ContentSource[] }) {
   return <section aria-labelledby="article-sources" className="mt-9 rounded-panel border border-border bg-elevated p-4 sm:p-6">
     <h2 id="article-sources" tabIndex={-1} className="font-editorial text-2xl">Sources and provenance</h2>
     <ol className="mt-4 divide-y divide-border">{sources.map((source, index) => <li key={source.id} id={`source-${source.id}`} tabIndex={-1} className="scroll-mt-8 py-3 text-sm first:pt-0 last:pb-0">
-      <p className="flex items-baseline gap-2 font-semibold"><span className="shrink-0 text-xs tabular-nums text-copper-text">[{index + 1}]</span><span>{source.title}</span></p>
-      <p className="mt-1 text-muted">{source.publisher} · {source.type.replaceAll("-", " ")} · {source.authority}</p>
+      <p className="flex items-baseline gap-2 font-semibold"><span className="shrink-0 text-xs tabular-nums text-copper-text">[{index + 1}]</span>{source.url ? <a href={source.url} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4 hover:text-steel">{source.title}</a> : <span>{source.title}</span>}</p>
+      <p className="mt-1 text-muted">{source.publisher}</p>
       {source.synthetic && <p className="mt-2 font-semibold text-copper-text">Synthetic development source — no external authority</p>}
-      <dl className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">{([
-        ["Published", source.publicationDate], ["Updated", source.updatedDate], ["Effective", source.effectiveDate], ["Accessed", source.accessedDate], ["Reviewed", source.reviewedDate],
-      ] as const).filter(([, date]) => date).map(([label, date]) => <div key={label}><dt className="inline">{label}: </dt><dd className="inline"><time dateTime={date}>{date}</time></dd></div>)}</dl>
-      {source.updateSensitivity && <p className="mt-2 text-xs text-muted">Update sensitivity: {source.updateSensitivity}</p>}
-      {source.notes && <p className="mt-3 text-muted">{source.notes}</p>}
-      {source.url && <a href={source.url} className="mt-2 inline-block min-h-11 py-2 text-accent underline underline-offset-4 hover:text-steel">View source at {source.publisher} <span aria-hidden="true">↗</span></a>}
+      <details className={styles.sourceDetails}>
+        <summary aria-label={`Source ${index + 1} provenance details`}>Provenance details</summary>
+        <p className="text-muted">{source.type.replaceAll("-", " ")} <span aria-hidden="true">·</span> {source.authority}</p>
+        <dl className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">{([
+          ["Published", source.publicationDate], ["Updated", source.updatedDate], ["Effective", source.effectiveDate], ["Accessed", source.accessedDate], ["Reviewed", source.reviewedDate],
+        ] as const).filter(([, date]) => date).map(([label, date]) => <div key={label}><dt className="inline">{label}: </dt><dd className="inline"><time dateTime={date}>{date}</time></dd></div>)}</dl>
+        {source.updateSensitivity && <p className="mt-2 text-xs text-muted">Update sensitivity: {source.updateSensitivity}</p>}
+        {source.notes && <p className="mt-3 text-muted">{source.notes}</p>}
+      </details>
     </li>)}</ol>
   </section>;
 }

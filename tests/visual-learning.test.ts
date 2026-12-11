@@ -48,7 +48,8 @@ it.each([
     expect(html.match(/Binding constraint/g)).toHaveLength(1);
     for (const amount of ["$4.51", "$4.55", "$5.17", "$4.89"]) expect(html).toContain(amount + " million");
   } else {
-    expect(html).toContain("eligible multifamily executions");
-    expect(html).toContain("If transfer triggers are met");
+    expect(html).toMatch(/Borrower and sponsor[\s\S]*?Originating lender[\s\S]*?Underwriting[\s\S]*?Credit approval[\s\S]*?Closing/);
+    expect(html).toMatch(/Ownership paths depend on the execution[\s\S]*?Portfolio retention[\s\S]*?Sale or securitization[\s\S]*?Eligible agency purchase[\s\S]*?Loan servicing/);
+    expect(html).toContain("If special-servicing transfer triggers are met");
   }
 });

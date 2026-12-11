@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 import { illustrativePaymentConstants, sizingCeilings } from "@/learning/loan-sizing-example";
 import { LearningFigure, LearningFlow, ProceedsComparison } from "./learning-visuals";
+import styles from "./learning-visuals.module.css";
 
 const [baseConstant, lowerConstant] = illustrativePaymentConstants;
 const baseCeilings = sizingCeilings(baseConstant);
@@ -23,20 +24,36 @@ function LoanSizingVisual() {
 function LendingEcosystemVisual() {
   return <LearningFigure id="lending-roles" title="Who does what over the life of a loan?">
     <LearningFlow>
-      <li><strong>Request and arrange financing</strong>
-        <p className="mt-1">The sponsor leads the investment and the borrower owes the debt. A broker or mortgage banker may help arrange financing.</p>
+      <li className={styles.flowNode}>
+        <strong>Borrower and sponsor</strong>
+        <p>The borrower owes the debt. The sponsor leads the investment.</p>
       </li>
-      <li><strong>Underwrite and close</strong>
-        <p className="mt-1">The originating lender makes the loan. Underwriters assess the risk and third-party specialists supply evidence. An authorized approver makes the credit decision, with purchaser involvement where required.</p>
+      <li className={styles.routeLabel}>
+        The borrower may go directly to a lender or work through a broker or mortgage banker.
       </li>
-      <li><strong>Fund or transfer ownership</strong>
-        <ul className="mt-1 list-disc space-y-1 pl-5">
-          <li>A lender may hold the loan in its portfolio. An investor may buy it in a whole-loan sale, or a trust may hold it in a securitization.</li>
-          <li>In eligible multifamily executions, the borrower works through an originating lender. Fannie Mae or Freddie Mac may acquire the loan through its lender channel. FHA mortgage insurance is a separate channel.</li>
+      <li className={styles.flowNode}>
+        <strong>Originating lender</strong>
+        <ol className={styles.creditSteps} role="list">
+          <li>Underwriting</li><li>Credit approval</li><li>Closing</li>
+        </ol>
+        <p>Third-party specialists supply evidence. A purchaser may participate in approval when required.</p>
+      </li>
+      <li className={styles.ownership}>
+        <strong className={styles.routeLabel}>Ownership paths depend on the execution</strong>
+        <ul className={styles.branches} role="list">
+          <li className={styles.flowNode}><strong>Portfolio retention</strong><p>The lender keeps the loan.</p></li>
+          <li className={styles.flowNode}><strong>Sale or securitization</strong><p>Where permitted, an investor may buy the loan or a securitization trust may hold it.</p></li>
+          <li className={styles.flowNode}><strong>Eligible agency purchase</strong><p>Fannie Mae or Freddie Mac may acquire a multifamily loan through its lender channel.</p></li>
         </ul>
+        <p className="mt-3 text-sm text-muted">FHA mortgage insurance is a separate channel.</p>
       </li>
-      <li><strong>Administer the loan and handle requests</strong>
-        <p className="mt-1">A lender may service the loan or assign duties under an agreement. In a securitization, the master servicer may delegate tasks to a primary servicer or subservicer. If transfer triggers are met, a special servicer handles specified duties under the applicable agreement.</p>
+      <li className={styles.flowNode}>
+        <strong>Loan servicing</strong>
+        <p>The lender may service the loan or assign duties. In a securitization, a master servicer may delegate specified work.</p>
+        <div className={styles.resolution}>
+          <strong>If special-servicing transfer triggers are met</strong>
+          <p>A special servicer handles assigned duties and evaluates resolution under the governing agreement.</p>
+        </div>
       </li>
     </LearningFlow>
   </LearningFigure>;

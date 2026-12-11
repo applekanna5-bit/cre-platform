@@ -18,22 +18,180 @@
 }
 
 .flow {
+  --flow-gap: 1.375rem;
+  --flow-line: var(--color-copper-text);
   display: grid;
-  gap: .75rem;
+  gap: var(--flow-gap);
 }
 
-.flow > li {
-  position: relative;
-  min-width: 0;
+.flow > li { position: relative; min-width: 0; }
+.flow > li + li { margin-top: 0; }
+
+.flow > li + li::before,
+.flow > li + li::after {
+  position: absolute;
+  inset-inline-start: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.flow > li + li::before {
+  inset-block-start: calc(-1 * var(--flow-gap));
+  height: calc(var(--flow-gap) - .25rem);
+  border-inline-start: 1px solid var(--flow-line);
+}
+
+.flow > li + li::after {
+  inset-block-start: -.52rem;
+  width: .4rem;
+  height: .4rem;
+  border: solid var(--flow-line);
+  border-width: 0 1px 1px 0;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.flowNode {
   padding: .75rem;
-  border: 1px solid var(--color-border);
-  border-inline-start: 3px solid var(--color-copper);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-control);
   background: var(--color-elevated);
 }
 
-.flow > li + li { margin-top: 0; }
+.flowNode strong { color: var(--color-accent); }
+.flowNode p { margin-block-start: .25rem; }
 
+.routeLabel {
+  display: block;
+  padding-block: .2rem;
+  color: var(--color-copper-text);
+  font-size: .875rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.creditSteps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .6rem;
+  margin-block: .35rem;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.creditSteps > li + li { margin-top: 0; }
+.creditSteps > li + li::before { content: "→" / ""; margin-inline-end: .6rem; color: var(--flow-line); }
+
+.ownership {
+  padding: .5rem .65rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+}
+
+.branches {
+  display: grid;
+  gap: .5rem;
+  margin-block-start: .4rem;
+  margin-inline-start: .25rem;
+  padding-inline-start: .9rem;
+  border-inline-start: 1px solid var(--flow-line);
+}
+
+.branches > li { position: relative; }
+.branches > li + li { margin-top: 0; }
+.branches > li::before {
+  position: absolute;
+  inset-block-start: 1.25rem;
+  inset-inline-end: 100%;
+  width: .95rem;
+  border-block-start: 1px solid var(--flow-line);
+  content: "";
+}
+
+.resolution {
+  margin-block-start: .75rem;
+  padding: .55rem .75rem;
+  border-inline-start: 2px dashed var(--flow-line);
+  background: var(--color-surface);
+}
+
+.lifecycle > li + li::before, .lifecycle > li + li::after { inset-inline-start: 1.4rem; }
+
+.stageLink {
+  display: flex;
+  min-height: 2.75rem;
+  height: 100%;
+  align-items: center;
+  gap: .6rem;
+  padding: .45rem .6rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-elevated);
+  color: var(--color-accent);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.stageLink:hover, .stageLink:focus-visible { border-color: var(--flow-line); }
+.stageLink:active { background: var(--color-accent); color: var(--color-on-accent); }
+
+.stageNumber {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: .8125rem;
+}
+
+.stageLink:active .stageNumber { background: var(--color-elevated); color: var(--color-accent); }
+
+@media (min-width: 45rem) {
+  .branches {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    position: relative;
+    margin-inline-start: 0;
+    padding: .75rem 0 0;
+    border: 0;
+  }
+
+  .branches::before {
+    position: absolute;
+    inset: 0 calc((100% - 1rem) / 6) auto;
+    border-block-start: 1px solid var(--flow-line);
+    content: "";
+  }
+
+  .branches > li::before {
+    inset: -.8rem auto auto 50%;
+    width: 0;
+    height: .8rem;
+    border: 0;
+    border-inline-start: 1px solid var(--flow-line);
+  }
+}
+
+@media (min-width: 68rem) {
+  .lifecycle { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .lifecycle .stageLink { flex-direction: column; align-items: flex-start; }
+
+  .lifecycle > li + li::before {
+    inset: 1.25rem 100% auto auto;
+    width: var(--flow-gap);
+    height: 0;
+    border: 0;
+    border-block-start: 1px solid var(--flow-line);
+  }
+
+  .lifecycle > li + li::after {
+    inset: 1.065rem calc(100% + .15rem) auto auto;
+    transform: rotate(-45deg);
+  }
+}
 .comparison { display: grid; gap: .9rem; }
 .ceiling + .ceiling { padding-top: .9rem; border-top: 1px solid var(--color-border); }
 .ceiling strong { color: var(--color-accent); }
