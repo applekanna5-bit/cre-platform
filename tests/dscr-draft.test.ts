@@ -15,9 +15,9 @@ const publicationIds = ["CRE-018", "phase2a-gpr-egi", "CRE-025"];
 const usd = (v: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(v);
 const fixed = (v: number) => v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const approvedBodyHashes: Record<string,string> = {
-  "content/underwriting/capitalization-rate-property-valuation.mdx": "b63d8d9c1b04a8887bf5d669e3e2758bc63f527a0e569fbf36ab2824f22869f1",
-  "content/underwriting/gross-potential-rent-effective-gross-income.mdx": "dc1a51fdea80ebf471662fb73faccb9208e893bf67c0137d6cc7440e5bdad752",
-  "content/underwriting/debt-service-coverage-ratio-cre-underwriting.mdx": "232b1f0f5a187340aa6342d6f46ea4bc3f59165ed5ded5f9cf74efb68e851577"
+  "content/underwriting/capitalization-rate-property-valuation.mdx": "11b0a4f3c2a40f43a72a2ec11b5244b2f2fd27c6ff2b5dbabe1334595d976f95",
+  "content/underwriting/gross-potential-rent-effective-gross-income.mdx": "3736f43bd5b2ee91876187d0e1b5c02291de2a15eb0518d089e1e708c51c6346",
+  "content/underwriting/debt-service-coverage-ratio-cre-underwriting.mdx": "607edaa6e6a846b44da4056a1875019162e8a075b926e179432d826cefbd4e29"
 };
 // Independent reference cash-flow/payment scenario; no new app calculator.
 const egi = 100 * 1500 * 12 - 90000 - 18000 - 9000 + 60000;
@@ -26,7 +26,10 @@ const principal = 10000000, rate = .06 / 12, months = 360;
 const payment = principal * rate / (1 - Math.pow(1 + rate, -months));
 const debtService = payment * 12;
 describe("DSCR publication candidate", () => {
-  it("includes the three approved articles in the nine-article public projection", () => {
+  it("preserves publication boundaries and includes all public routes in Library search", () => {
+    expect(catalog.articles.filter(a=>a.status==="published")).toHaveLength(8);
+    expect(catalog.articles.filter(a=>a.status==="community-review")).toHaveLength(27);
+    expect(catalog.articles.filter(a=>isRenderable(a)).length).toBe(35);
     expect(catalog.articles.filter(a=>publicationIds.includes(a.id))).toHaveLength(3);
     for (const a of catalog.articles.filter(a=>publicationIds.includes(a.id))) {
       expect(a.status).toBe("published"); expect(a.developmentFixture).toBe(false); expect(a.publishedDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -34,7 +37,7 @@ describe("DSCR publication candidate", () => {
       expect(loaders[a.id]).toBeDefined();
     }
     expect(publicArticles(catalog).map(a=>a.id).sort()).toEqual(["CRE-006","CRE-007","CRE-008","CRE-011","CRE-015","CRE-018","CRE-025","phase2a-gpr-egi"]);
-    expect(searchDocuments.map(a=>a.id).sort()).toEqual(["CRE-006","CRE-007","CRE-008","CRE-011","CRE-015","CRE-018","CRE-025","phase2a-gpr-egi"]);
+    expect(searchDocuments.map(a=>a.id).sort()).toEqual(catalog.articles.filter(a=>isRenderable(a)).map(a=>a.id).sort());
   });
   it("compiles registered MDX and resolves only available relationship links", async () => {
     expect(article.sources.map(s=>s.id)).toEqual(["occ-cre-lending-2022"]);

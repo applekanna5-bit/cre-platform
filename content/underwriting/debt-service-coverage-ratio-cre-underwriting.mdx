@@ -16,7 +16,7 @@ The OCC handbook describes DSCR using annual NOI and debt service, discusses var
 
 A label is not a cash-flow definition. The earlier NOI article explains why a reserve can be inside one framework's NOI and below another framework's NOI. The OCC handbook includes replacement reserves in its NOI convention. Do not deduct them twice.
 
-For Cedar Court only, carry forward the cap-rate example's **pre-reserve NOI of $1,045,800/year**, derived from the GPR/EGI article's revenue bridge. Assume a separate **$30,000/year replacement reserve**, which produces a defined **underwritten net cash flow (NCF) of $1,015,800/year**. Here, underwritten means selected for this fictional analytical case, not accepted by a lender. No other below-NOI adjustment is assumed.
+For Cedar Court only, carry forward the cap-rate example's **pre-reserve NOI of $1,045,800/year**, derived from the GPR/EGI article's revenue bridge. Assume a separate **$30,000/year replacement reserve**, which produces a defined **underwritten net cash flow (NCF) of $1,015,800/year**. Here, underwritten means selected for this fictional analytical case, not accepted by a lender. No other below-NOI adjustment is assumed. An NOI-based DSCR and an NCF-based DSCR are different measures; name the numerator convention whenever stating or comparing the ratio.
 
 <Calculation inputs={[{label: "Stated pre-reserve NOI", value: "$1,045,800/year"}, {label: "Assumed replacement reserve", value: "$30,000/year"}]} formula="Illustrative underwritten NCF = $1,045,800 − $30,000" result="$1,015,800/year" interpretation="This explicit convention is not an assertion of the complete Fannie Mae, Freddie Mac or other lender definition of NCF. A real framework may require different adjustments and supporting evidence." />
 
@@ -24,13 +24,15 @@ Using NOI in one comparison and NCF in another changes the question. Neither num
 
 ## Define annual debt service
 
-For this example, annual debt service is the sum of scheduled principal and interest payments for the first full twelve months. Exclude origination fees and tax/insurance escrow deposits from that assumed denominator; operating taxes and insurance are already included in the expense assumptions. For an actual loan, reconcile the agreement's definitions and the treatment of other debt, fees, payment timing and any stressed interest-rate assumption.
+For this example, annual debt service is the sum of scheduled principal and interest payments for the first full twelve months. Exclude origination fees and tax/insurance escrow deposits from that assumed denominator; operating taxes and insurance are already included in the expense assumptions, so do not add the related escrow deposits again as debt service. For an actual loan, reconcile the agreement's definitions and treatment of subordinate debt, fees, payment timing, day-count conventions, other obligations and any stressed interest-rate assumption; none has a universal treatment independent of the applicable documents and framework.
 
 Cedar Court is assumed to have a **$10,000,000 loan**, a **6.00% fixed nominal annual interest rate**, monthly payments in arrears, and **30-year amortization**. The illustrative loan term is five years. Amortization determines the installment; the five-year maturity still leaves a balance requiring a separate repayment or refinancing analysis. A recurring annual coverage ratio is not proof that the balloon can be repaid.
 
 <Formula formula="Monthly payment = L × i ÷ [1 − (1 + i)^(−n)]; annual debt service = 12 × monthly payment" variables={[{symbol: "L", meaning: "10,000,000 USD original principal"}, {symbol: "i", meaning: "0.06 / 12 = 0.005 per month"}, {symbol: "n", meaning: "360 monthly amortization payments, not the 60-month loan term"}]} interpretation="Assumes a positive fixed rate and level monthly principal-and-interest payments, without payment holidays, fees or alternative day-count adjustments. Use unrounded amounts for intermediate calculations." />
 
 The monthly payment is approximately **$59,955.05**. Twelve unrounded payments give **$719,460.63/year** of debt service. A servicer's cent-rounding can change the annual sum by a few cents; the figures here are an educational schedule, not a payoff statement.
+
+At the five-year maturity, 60 scheduled payments on this 30-year amortization leave approximately **$9.305 million** of principal outstanding. If the same five-year term were interest-only throughout, the full **$10 million** principal would remain due at maturity. Term and amortization describe different parts of the repayment structure.
 
 ## Calculate the fictional multifamily coverage
 
@@ -50,7 +52,7 @@ Apply both shocks and coverage is approximately **1.16x**. Recalculate the combi
 
 ## Interest-only versus amortizing payments
 
-If the same loan instead pays interest only for the entire comparison year, assume twelve monthly interest payments at 0.06 / 12 on an unchanged $10,000,000 principal. Annual interest is **$600,000**, and the defined NCF coverage becomes **1.69x**. The property produces no extra income; scheduled principal repayment has been removed from that year's denominator.
+If the same loan instead pays interest only for the entire comparison year, assume twelve monthly interest payments at 0.06 / 12 on an unchanged $10,000,000 principal. Annual interest is **$600,000**, and the defined NCF coverage becomes **1.69x**. The property produces no extra income; scheduled principal repayment has been removed from that year's denominator. If interest-only payments continue for the full five-year term, the $10,000,000 principal remains outstanding at maturity.
 
 Do not treat 1.69x as directly comparable evidence of stronger property operations than the amortizing 1.41x. Review what happens after the interest-only period, whether underwriting uses an amortizing or stressed schedule, and how the outstanding principal will be repaid. The OCC discusses repayment-capacity analysis using amortizing assumptions for interest-only structures; that is not presented here as a Fannie Mae or Freddie Mac product rule.
 
@@ -58,7 +60,7 @@ Do not treat 1.69x as directly comparable evidence of stronger property operatio
 
 ## Why lender definitions and thresholds differ
 
-Differences may reflect property cash-flow risk, debt structure, the measurement period, numerator conventions and the purpose of the test. Underwriting coverage, contractual covenant compliance and a broker's quoted ratio should not be assumed identical. Request the definition and calculation worksheet before comparing them.
+Differences may reflect property cash-flow risk, debt structure, the measurement period, numerator conventions and the purpose of the test. Origination sizing and post-closing covenant testing are separate analyses; for a covenant, the executed agreement governs the measurement, testing dates and remedies. Underwriting coverage, contractual covenant compliance and a broker's quoted ratio should not be assumed identical. Request the definition and calculation worksheet before comparing them.
 
 This article gives no current minimum DSCR for any named lender. A number used in an example is not a policy threshold, safe harbor or approval guarantee. An analyst must verify the current applicable documentation before assessing eligibility or compliance.
 
